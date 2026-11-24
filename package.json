@@ -7,7 +7,8 @@
     "dev": "tailwindcss -i ./styles/main.css -o ./styles/build.css --watch",
     "dev:server": "node --watch server.js",
     "build": "tailwindcss -i ./styles/main.css -o ./styles/build.css --minify",
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20"
