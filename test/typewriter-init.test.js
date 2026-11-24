@@ -171,7 +171,8 @@ test("reduce activo y luego cambio de pestaña no arranca la animación", (t) =>
 test("WCAG 2.2.2: tras una vuelta completa se detiene en la primera frase sin cursor", (t) => {
   const env = setup();
   env.init();
-  t.mock.timers.tick(120000);
+  /* Los timers se reprograman solos; se avanza en pasos cortos como en un reloj real. */
+  for (let i = 0; i < 2000; i += 1) t.mock.timers.tick(50);
   assert.equal(env.pending.size, 0);
   assert.ok(!env.classes.has("is-typing"));
   assert.equal(env.output.textContent, PHRASES[0]);

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/styles/build.css?v=5">
+  <link rel="stylesheet" href="/styles/build.css?v=6">
 </head>
 <body>
   <!--
@@ -87,21 +87,21 @@
         </p>
 
         <h1 class="hero__title" id="inicio-title">
-          Construyo la <em class="hero__highlight">arquitectura lógica</em> que hace que los sistemas funcionen.
+          Construyo la <span class="hero__highlight">arquitectura lógica</span> que hace que los sistemas funcionen.
         </h1>
 
         <p class="hero__subtitle">Desarrollador fullstack en formación con enfoque backend</p>
 
-        <figure class="terminal" data-typewriter>
+        <figure class="terminal" data-typewriter aria-label="Qué hago">
           <figcaption class="terminal__head">
-            <span class="terminal__label">que-hago.log</span>
+            <span class="terminal__label" aria-hidden="true">que-hago.log</span>
           </figcaption>
           <div class="terminal__body">
             <p class="terminal__line">
               <span class="terminal__prompt" aria-hidden="true">$</span>
               <span class="terminal__text" data-typewriter-output aria-hidden="true">Diseño APIs REST limpias y predecibles</span><span class="terminal__caret" aria-hidden="true"></span>
             </p>
-            <ul class="sr-only" role="list">
+            <ul class="visually-hidden" role="list">
               <li data-typewriter-phrase>Diseño APIs REST limpias y predecibles</li>
               <li data-typewriter-phrase>Controlo la concurrencia en operaciones críticas</li>
               <li data-typewriter-phrase>Cuido la integridad de los datos con transacciones</li>
@@ -717,9 +717,9 @@
 
           <details class="faq-item">
             <summary class="faq-item__question">¿Cómo puedo contactarte?</summary>
-            <p class="faq-item__answer">
-              Lo más directo es el <a href="#contacto">formulario de contacto</a> o los enlaces de la
-              sección de comunicación. Respondo por el mismo medio por el que escribas.
+            <p class="faq-item__answer" data-todo="contacto">
+              Escríbeme directamente por correo o por LinkedIn. Los enlaces están en la sección de
+              <a href="#contacto">comunicación</a>, y respondo por el mismo medio por el que escribas.
             </p>
           </details>
         </div>
@@ -859,6 +859,6 @@
     </div>
   </footer>
 
-  <script src="/index.js?v=5" defer></script>
+  <script src="/index.js?v=6" defer></script>
 </body>
 </html>

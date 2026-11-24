@@ -206,46 +206,81 @@ function nextTypewriterState(state, phrases) {
 }
 
 /* Escribe y borra las frases de [data-typewriter-phrase] en [data-typewriter-output].
-   Con movimiento reducido o sin JS queda la primera frase estática del HTML. */
-function initTypewriter() {
-  const root = document.querySelector("[data-typewriter]");
+   - Con movimiento reducido o sin JS queda la primera frase estática del HTML.
+   - Pausa en pestañas ocultas y se detiene tras una vuelta completa (WCAG 2.2.2),
+     dejando la primera frase sin cursor.
+   `doc` y `win` se inyectan para poder probarlo en Node sin navegador. */
+function initTypewriter(doc = document, win = window) {
+  const root = doc.querySelector("[data-typewriter]");
   if (!root) return;
 
   const output = root.querySelector("[data-typewriter-output]");
   const phrases = Array.from(root.querySelectorAll("[data-typewriter-phrase]"))
     .map((item) => item.textContent.trim())
     .filter(Boolean);
-  if (!output || !phrases.length) return;
+  if (!output || phrases.length < 2) return;
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (reduceMotion.matches || phrases.length < 2) return;
+  const reduceMotion = win.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduceMotion.matches) return;
 
-  root.classList.add("is-typing");
   let state = INITIAL_TYPEWRITER_STATE;
   let timer;
+  let running = false;
+  let finished = false;
 
-  const tick = () => {
-    state = nextTypewriterState(state, phrases);
-    output.textContent = phrases[state.phraseIndex].slice(0, state.charCount);
-    timer = window.setTimeout(tick, state.delay);
+  const canRun = () => !doc.hidden && !reduceMotion.matches;
+  const clearTimer = () => win.clearTimeout(timer);
+  const schedule = (delay) => {
+    clearTimer();
+    timer = win.setTimeout(tick, delay);
   };
 
-  const stop = () => window.clearTimeout(timer);
+  function start() {
+    state = INITIAL_TYPEWRITER_STATE;
+    running = true;
+    finished = false;
+    root.classList.add("is-typing");
+    output.textContent = "";
+    schedule(TYPEWRITER_TIMING.next);
+  }
 
-  /* Pausa en pestañas ocultas y si el usuario activa movimiento reducido. */
-  document.addEventListener("visibilitychange", () => {
-    stop();
-    if (!document.hidden && !reduceMotion.matches) tick();
-  });
-  reduceMotion.addEventListener("change", (event) => {
-    if (!event.matches) return;
-    stop();
+  function stop() {
+    clearTimer();
+    state = INITIAL_TYPEWRITER_STATE;
+    running = false;
     root.classList.remove("is-typing");
     output.textContent = phrases[0];
+  }
+
+  function tick() {
+    state = nextTypewriterState(state, phrases);
+    const wrapped = state.phraseIndex === 0 && state.charCount === 0;
+    if (wrapped) {
+      finished = true;
+      stop();
+      return;
+    }
+    output.textContent = phrases[state.phraseIndex].slice(0, state.charCount);
+    schedule(state.delay);
+  }
+
+  doc.addEventListener("visibilitychange", () => {
+    clearTimer();
+    if (!canRun() || finished) return;
+    if (running) schedule(state.delay);
+    else start();
   });
 
-  output.textContent = "";
-  timer = window.setTimeout(tick, TYPEWRITER_TIMING.next);
+  reduceMotion.addEventListener("change", () => {
+    if (reduceMotion.matches) {
+      stop();
+      finished = false;
+    } else if (canRun()) {
+      start();
+    }
+  });
+
+  if (canRun()) start();
 }
 
 /* ---------------------------------------------------------- BOOTSTRAP */
@@ -263,5 +298,5 @@ if (typeof document !== "undefined") {
 
 /* En el navegador es un script clásico; en Node (pruebas) exporta la lógica pura. */
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { nextTypewriterState, INITIAL_TYPEWRITER_STATE };
+  module.exports = { nextTypewriterState, initTypewriter, INITIAL_TYPEWRITER_STATE };
 }

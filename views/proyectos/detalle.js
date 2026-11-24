@@ -6,7 +6,7 @@
 
 "use strict";
 
-const ASSET_VERSION = "5";
+const ASSET_VERSION = "6";
 
 function escapeHtml(value) {
   return String(value)
