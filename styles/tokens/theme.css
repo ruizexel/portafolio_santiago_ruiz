@@ -5,7 +5,8 @@
 
    1. UN SOLO ACENTO — jade (--color-accent).
       Solo para: enlaces en hover, fondo de botón en hover, foco, estado activo
-      del nav, iconos de énfasis y el punto de disponibilidad. Nunca como fondo
+      del nav, iconos de énfasis, el punto de disponibilidad, la palabra serif
+      destacada del h1 del hero y el prompt/cursor de la terminal del hero. Nunca como fondo
       grande ni como color base de un botón.
 
    2. UN COLOR SEÑAL — ámbar (--color-signal).

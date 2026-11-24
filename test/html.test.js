@@ -78,3 +78,12 @@ test("el nav de escritorio y el móvil enlazan #faq", () => {
 test("carga la fuente serif de Google Fonts con display=swap", () => {
   assert.match(html, /fonts\.googleapis\.com\/css2\?[^"]*family=Instrument\+Serif[^"]*display=swap/);
 });
+
+test("las respuestas de modalidad y aprendizaje ya no están pendientes", () => {
+  const section = between('<section class="section" id="faq"', "</section>");
+  assert.doesNotMatch(section, /data-todo="(modalidad|aprendizaje)"/);
+  assert.match(section, /remota, presencial o híbrida/);
+  for (const tema of ["React Native", "harnesses", "permisos"]) {
+    assert.ok(section.includes(tema), `Falta el tema: ${tema}`);
+  }
+});
