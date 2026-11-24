@@ -27,7 +27,8 @@ routes/proyectos.js         definición de rutas y conexión con middleware/cont
 middleware/validarProyecto.js valida el slug desde req.params contra data/proyectos.js
 controllers/proyectos.js    redirección y respuesta HTML de páginas de proyecto
 data/proyectos.js           datos de tarjetas, pager y páginas dinámicas
-data/imagenes.js            allowlist de rutas servidas por /img
+data/imagenes.js            allowlist de rutas servidas por /img (capturas y logos del stack)
+img/stack/                  logos SVG de herramientas usados en #stack (set uniforme con fondo propio)
 views/proyectos/
   detalle.js                plantilla SSR dinámica; escapa todos los valores
   planificador-eventos.html página completa y personalizada del Planificador
@@ -70,6 +71,7 @@ AGENTS.md                   este archivo
   - Prohibido: gradientes, sombras, `backdrop-blur`, glassmorphism, glow.
   - Radios permitidos: 2, 4, 6 y 8 px. Nada de píldoras (`999px`).
   - Tipografía serif (`--font-serif`, Instrument Serif itálica): solo para la palabra destacada del `h1` del hero (`.hero__highlight`).
+  - Logos de marca (`img/stack/*.svg`): conservan sus colores, fondos y degradados originales porque son contenido de marca, no estilo propio. Se muestran solo como `<img class="tag__icon" alt="">` dentro de `.tag`; las prohibiciones de arriba aplican al CSS del sitio.
   - La cuadrícula del hero es un SVG en data URI (líneas de 1px), no un gradiente; permitido por `img-src data:` de la CSP.
   - Jerarquía por escala tipográfica y espacio, no por color.
 - Después de tocar cualquier CSS: `npm run build` y subir el `?v=N` de `index.html`, de `views/proyectos/planificador-eventos.html` y `ASSET_VERSION` de `views/proyectos/detalle.js`. Los tres deben coincidir: `test/versions.test.js` lo exige.
@@ -84,7 +86,7 @@ AGENTS.md                   este archivo
 - `styles/build.css` trae `backdrop-filter` interno de Tailwind (variables sin uso); por eso `test/css.test.js` revisa las fuentes de `styles/` y solo busca gradientes, píldoras y `box-shadow` en el compilado.
 - El menú móvil se controla con `aria-expanded`, `aria-controls="mobile-menu"` y la clase `is-open`; el breakpoint es `48rem`.
 - Cada proyecto se sirve en `/:proyecto`. `routes/proyectos.js` conecta la ruta con `middleware/validarProyecto.js`, que valida `req.params.proyecto` contra la allowlist en `data/proyectos.js` antes de llamar `controllers/proyectos.js`. El controlador sirve la página propia indicada por los datos o renderiza la plantilla dinámica; un slug fuera de la allowlist redirige 302 al index de presentación (`/`) y las rutas de varios segmentos no reconocidas continúan al fallback del index. `/proyectos/:proyecto` redirige 301 a `/:proyecto` y `/proyectos` a `/#proyectos`. Los enlaces de proyecto usan esa ruta pública; `views/proyectos/detalle.js` escapa todos los valores antes de renderizar.
-- Las capturas se sirven por `/img` solo si su ruta está declarada en `data/imagenes.js`; cualquier otra cae al fallback. Para agregar imágenes, decláralas primero en ese archivo.
+- Las imágenes se sirven por `/img` solo si su ruta está declarada en `data/imagenes.js`; cualquier otra responde 404. Para agregar imágenes, decláralas primero en ese archivo. Los logos del stack viven en `img/stack/<nombre>.svg` y se declaran en la lista fija `logosStack()` del mismo archivo; un logo nuevo exige: guardar el SVG (sin `<script>`, sin atributos `on*` ni `href` externos), declararlo y usarlo con `alt=""` porque el nombre va escrito al lado. `test/stack.test.js` lo verifica.
 - Campos opcionales de proyecto para páginas dinámicas: `gallery` (`src`, `alt`, `caption`), `highlights` (`title`, `description`), `stackGroups` (`label`, `items`) y `extraLinks` (`label`, `href`, `todo`). `views/proyectos/detalle.js` solo los renderiza si existen; `data-todo` se emite únicamente cuando la clave no está vacía.
 - `index.html` tiene placeholders marcados con `data-todo` (CV, correo, GitHub, LinkedIn, GPG, demos y repos de proyectos). Santiago los completa personalmente antes de publicar.
 - El formulario solo valida y muestra un mensaje local; no envía datos. Para producción hay que conectarlo a Formspree, Netlify Forms o un endpoint propio.

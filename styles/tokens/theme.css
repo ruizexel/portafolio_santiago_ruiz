@@ -24,6 +24,10 @@
 
    6. JERARQUÍA por escala tipográfica y espacio, no por color.
       El texto usa --color-ink / --color-ink-muted / --color-ink-dim.
+
+   7. LOGOS DE MARCA — los SVG de img/stack/ conservan sus colores, fondos y
+      degradados originales: son contenido de marca, no estilo propio. Las reglas
+      3 y 4 aplican al CSS del sitio; los logos solo se muestran como <img>.
    ============================================================================ */
 
 @theme {
