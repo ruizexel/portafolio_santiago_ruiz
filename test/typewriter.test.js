@@ -45,7 +45,3 @@ test("no muta el estado de entrada", () => {
   nextTypewriterState(INITIAL_TYPEWRITER_STATE, phrases);
   assert.deepEqual(INITIAL_TYPEWRITER_STATE, before);
 });
-
-test("cargar index.js en Node no exige navegador", () => {
-  assert.equal(typeof nextTypewriterState, "function");
-});

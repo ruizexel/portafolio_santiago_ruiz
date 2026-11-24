@@ -11,7 +11,7 @@
     "test": "node --test"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.1"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.0",

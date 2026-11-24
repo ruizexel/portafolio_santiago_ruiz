@@ -18,18 +18,39 @@ const between = (start, end) => {
 
 test("el h1 del hero destaca una palabra con su clase", () => {
   const h1 = between('<h1 class="hero__title"', "</h1>");
-  assert.match(h1, /<em class="hero__highlight">[^<]+<\/em>/);
+  assert.match(h1, /<span class="hero__highlight">[^<]+<\/span>/);
+  assert.doesNotMatch(h1, /<em/);
 });
 
 test("el typewriter tiene hook, frases en el HTML y versión accesible", () => {
-  const box = between('class="terminal"', "</section>");
+  const box = between("data-typewriter", "</figure>");
   assert.match(box, /data-typewriter/);
 
   const phrases = [...box.matchAll(/<li[^>]*data-typewriter-phrase[^>]*>([^<]+)<\/li>/g)];
   assert.ok(phrases.length >= 3, "Debe haber al menos 3 frases");
 
   assert.match(box, /aria-hidden="true"[^>]*data-typewriter-output|data-typewriter-output[^>]*aria-hidden="true"/);
-  assert.match(box, /class="sr-only"/);
+  assert.match(box, /class="visually-hidden"/);
+  assert.doesNotMatch(box, /sr-only/);
+
+  /* El texto estático (sin JS / movimiento reducido) es la primera frase. */
+  const output = box.match(/data-typewriter-output[^>]*>([^<]*)</);
+  assert.ok(output, "Debe existir data-typewriter-output");
+  assert.equal(output[1].trim(), phrases[0][1].trim());
+});
+
+test("la terminal tiene nombre accesible útil y su rótulo no se anuncia", () => {
+  const figure = between('<figure class="terminal"', "</figure>");
+  assert.match(figure.split(">")[0], /aria-label="Qué hago"/);
+  assert.match(figure, /<span class="terminal__label" aria-hidden="true">/);
+});
+
+test("la respuesta de contacto del FAQ apunta a enlaces directos y está marcada", () => {
+  const section = between('<section class="section" id="faq"', "</section>");
+  const answer = section.match(/<p class="faq-item__answer" data-todo="contacto">([\s\S]*?)<\/p>/);
+  assert.ok(answer, "Falta data-todo=\"contacto\"");
+  assert.doesNotMatch(answer[1], /formulario/i);
+  assert.match(answer[1], /href="#contacto"/);
 });
 
 test("existe #faq con aria-labelledby válido y al menos 4 details", () => {

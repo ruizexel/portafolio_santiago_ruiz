@@ -25,6 +25,8 @@ test("/ responde 200 con cabeceras de seguridad", async () => {
   const csp = res.headers.get("content-security-policy");
   assert.match(csp, /script-src 'self'/);
   assert.match(csp, /img-src 'self' data:/);
+  assert.match(csp, /style-src 'self' https:\/\/fonts\.googleapis\.com/);
+  assert.match(csp, /font-src https:\/\/fonts\.gstatic\.com/);
   assert.equal(res.headers.get("x-powered-by"), null);
 });
 
