@@ -31,6 +31,8 @@
 @import "./components/molecules/contact-item.css";
 @import "./components/molecules/spec-list.css";
 @import "./components/molecules/form-field.css";
+@import "./components/molecules/principle-list.css";
+@import "./components/molecules/code-panel.css";
 @import "./components/molecules/terminal.css";
 @import "./components/molecules/faq-item.css";
 
