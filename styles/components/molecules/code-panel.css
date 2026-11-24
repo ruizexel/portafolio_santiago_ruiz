@@ -1,0 +1,79 @@
+/* ============================================================================
+   MOLÉCULA · Panel de código (figure > figcaption + pre > code)
+   Mismo lenguaje que .terminal: borde de 1px y superficie escalonada.
+   Resaltado sobrio solo con la escala de texto: puntuación (dim), claves
+   (muted) y valores (ink). El cursor de bloque es jade, como el de la terminal;
+   parpadea solo con CSS y se detiene con prefers-reduced-motion.
+   ============================================================================ */
+
+@layer components {
+  .code-panel {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-canvas);
+    overflow: hidden;
+  }
+
+  .code-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-block-end: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .code-panel__meta {
+    color: var(--color-signal);
+  }
+
+  .code-panel__body {
+    margin: 0;
+    padding: 1.25rem 1.25rem 1.5rem;
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    line-height: 1.75;
+    white-space: pre;
+    overflow-x: auto; /* el scroll vive dentro del bloque, nunca en la página */
+  }
+
+  .code-panel__body code {
+    font-size: inherit;
+  }
+
+  .code-panel__punct {
+    color: var(--color-ink-dim);
+  }
+
+  .code-panel__key {
+    color: var(--color-ink-muted);
+  }
+
+  .code-panel__caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 1.1em;
+    margin-inline-start: 0.25em;
+    vertical-align: text-bottom;
+    background-color: var(--color-accent);
+    animation: code-panel-blink 1.06s steps(1) 4; /* 4 parpadeos (<5 s) y queda fijo: WCAG 2.2.2 */
+  }
+
+  @keyframes code-panel-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .code-panel__caret {
+      animation: none;
+    }
+  }
+}

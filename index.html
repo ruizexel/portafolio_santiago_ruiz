@@ -138,45 +138,94 @@
           <span class="section-tag__line" aria-hidden="true"></span>
         </p>
 
-        <div class="about__copy" data-reveal>
-          <h2 id="sobre-mi-title">Comprender el núcleo antes de ensamblar frameworks.</h2>
+        <div class="grid gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-start md:gap-14">
+          <div class="flex min-w-0 flex-col gap-10">
+            <div class="flex flex-col gap-4" data-reveal>
+              <h2 id="sobre-mi-title">Me interesa la capa que <span class="hero__highlight">nadie ve</span>.</h2>
+              <p class="section__intro">
+                Estudio en la Universidad del Valle y construyo backends: APIs, datos y permisos. Antes de
+                sumar otra librería, prefiero entender por qué algo falla.
+              </p>
+            </div>
 
-          <p>
-            Soy estudiante de la <strong>Universidad del Valle</strong> y desarrollador fullstack en
-            formación, con especial interés en la capa backend. Allí he cimentado una visión metódica del
-            desarrollo de software: las herramientas cambian a un ritmo acelerado, pero los principios que
-            rigen los sistemas operativos, las redes de computadoras y la teoría de bases de datos
-            permanecen.
-          </p>
+            <div data-reveal>
+              <h3 class="principles__title">Cómo trabajo</h3>
+              <ol class="principles" role="list">
+                <li class="principle">
+                  <span class="principle__num" aria-hidden="true">01</span>
+                  <div class="principle__body">
+                    <p class="principle__title">Valido todo lo que entra.</p>
+                    <p class="principle__proof">
+                      <span class="principle__proof-label">prueba</span>
+                      En el Planificador de Eventos, la API rechaza días con menos de 1 o más de 16 horas
+                      planificadas. La regla vive en el servidor, no solo en el formulario.
+                    </p>
+                  </div>
+                </li>
+                <li class="principle">
+                  <span class="principle__num" aria-hidden="true">02</span>
+                  <div class="principle__body">
+                    <p class="principle__title">Doy a cada pieza el permiso mínimo.</p>
+                    <p class="principle__proof">
+                      <span class="principle__proof-label">prueba</span>
+                      Configuro agentes de IA con reglas que les impiden leer secretos como archivos .env o
+                      llaves, y protejo mis APIs con JWT.
+                    </p>
+                  </div>
+                </li>
+                <li class="principle">
+                  <span class="principle__num" aria-hidden="true">03</span>
+                  <div class="principle__body">
+                    <p class="principle__title">Nada está listo sin pruebas.</p>
+                    <p class="principle__proof">
+                      <span class="principle__proof-label">prueba</span>
+                      Este mismo portafolio corre una suite de pruebas automáticas antes de cada cambio:
+                      estructura, accesibilidad, seguridad del servidor y reglas de diseño.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
 
-          <p>
-            Mi interés principal radica en la capa que no se ve: la persistencia atómica, la correcta
-            serialización de datos, la gestión del estado y la resiliencia en entornos concurrentes. En
-            lugar de copiar soluciones automáticas, me interesa examinar los planes de ejecución de una
-            consulta SQL, entender el ciclo de vida de una petición HTTP y garantizar que cada endpoint
-            responda con códigos de estado coherentes y validaciones estrictas. Cuando el proyecto lo
-            exige, cierro el ciclo con interfaces en React o Next.js que consumen esos contratos sin
-            duplicar lógica de negocio.
-          </p>
-
-          <p>
-            Trabajo con metodologías ágiles como Scrum para colaborar de forma predecible y organizada,
-            manteniendo el código testeado, documentado y listo para ambientes de integración continua.
-          </p>
+          <figure class="code-panel" aria-label="Lo que estoy aprendiendo ahora" data-reveal>
+            <figcaption class="code-panel__head">
+              <span aria-hidden="true">ahora.json</span>
+              <span class="code-panel__meta">act. nov 2026</span>
+            </figcaption>
+            <pre class="code-panel__body" tabindex="0"><code><span class="code-panel__punct">{</span>
+  <span class="code-panel__key">"aprendiendo"</span><span class="code-panel__punct">: [</span>
+    "Orquestación de agentes con JSON",
+    "Harnesses para LLM",
+    "Entrenamiento de modelos",
+    "Protocolos de seguridad",
+    "React Native"
+  <span class="code-panel__punct">],</span>
+  <span class="code-panel__key">"permisos"</span><span class="code-panel__punct">: {</span>
+    <span class="code-panel__key">"deny"</span><span class="code-panel__punct">: [</span>"Read(.env)", "Read(secrets/**)"<span class="code-panel__punct">]</span>
+  <span class="code-panel__punct">},</span>
+  <span class="code-panel__key">"pasantia"</span><span class="code-panel__punct">:</span> "2027-1",
+  <span class="code-panel__key">"modalidad"</span><span class="code-panel__punct">:</span> "remoto | presencial | híbrido"
+<span class="code-panel__punct">}</span><span class="code-panel__caret" aria-hidden="true"></span></code></pre>
+          </figure>
         </div>
 
-        <dl class="spec-list grid grid-cols-2 gap-4 sm:grid-cols-3 about__specs" data-reveal>
+        <dl class="spec-list grid grid-cols-2 gap-4 sm:grid-cols-4 mt-12" data-reveal>
           <div class="spec">
             <dt>Enfoque</dt>
-            <dd>APIs &amp; Modelado</dd>
+            <dd>Backend y APIs</dd>
           </div>
           <div class="spec">
             <dt>Academia</dt>
-            <dd>Univalle</dd>
+            <dd>Universidad del Valle</dd>
           </div>
           <div class="spec">
-            <dt>Disponibilidad</dt>
-            <dd class="is-accent">Inmediata</dd>
+            <dt>Pasantía</dt>
+            <dd class="flex items-center gap-2"><span class="status-dot" aria-hidden="true"></span>Desde 2027-1</dd>
+          </div>
+          <div class="spec">
+            <dt>Modalidad</dt>
+            <dd>Me adapto</dd>
           </div>
         </dl>
       </div>
