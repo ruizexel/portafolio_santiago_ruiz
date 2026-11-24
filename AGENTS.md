@@ -33,7 +33,7 @@ views/proyectos/
   detalle.js                plantilla SSR dinámica; escapa todos los valores
   planificador-eventos.html página completa y personalizada del Planificador
 package.json                scripts dev/build/start/test y dependencias
-test/                       pruebas con node --test (html, typewriter, servidor, css)
+test/                       pruebas con node --test (html, typewriter, servidor, css, perfil, build.css)
 styles/
   main.css                  entrada: @import "tailwindcss" + todos los parciales
   build.css                 salida compilada y minificada (se commitea)
@@ -42,7 +42,8 @@ styles/
   layouts/                  container, header, section, footer
   components/atoms/         button, badge, tag, status-dot, icon, field
   components/molecules/     brand, nav-link, stack-card, project-card, contact-item,
-                            spec-list, form-field, terminal, faq-item
+                            spec-list, form-field, terminal, faq-item,
+                            code-panel, principle-list
   components/organisms/     hero, about, contact, mobile-menu, project-detail
   utilities/                animations.css, helpers.css
 AGENTS.md                   este archivo
@@ -65,7 +66,7 @@ AGENTS.md                   este archivo
 - **Tailwind para layout puntual** (flex, grid, gap, spacing, breakpoints) dentro del HTML; **CSS propio para patrones repetidos** (botones, cards, badges, campos) dentro de `@layer components`. Ejemplo: las grillas de stack/proyectos y la fila del header usan utilidades; las tarjetas conservan su CSS.
 - Los tokens de marca van en `styles/tokens/theme.css` con `@theme`. No crees `tailwind.config.js`: Tailwind v4 se configura en CSS.
 - Paleta anti-“loop AI”, documentada en `tokens/theme.css`:
-  - Un solo acento jade (`--color-accent`) para interacción, foco, estado activo, fondo de botón en `:hover`, la palabra serif destacada del `h1` del hero y el prompt/cursor de la terminal del hero.
+  - Un solo acento jade (`--color-accent`) para interacción, foco, estado activo, fondo de botón en `:hover`, la palabra serif destacada (`.hero__highlight`, en el `h1` del hero y en el `h2` de `#sobre-mi`), el prompt/cursor de la terminal del hero y `.code-panel__caret`.
   - Los botones parten de negro sólido (`--color-button`); el acento nunca es su color base.
   - Un color señal ámbar (`--color-signal`) solo para metadatos (versiones, avisos).
   - Prohibido: gradientes, sombras, `backdrop-blur`, glassmorphism, glow.
@@ -84,6 +85,8 @@ AGENTS.md                   este archivo
 - Typewriter del hero: las frases viven en el HTML (`[data-typewriter-phrase]`, lista `visually-hidden` que además es la versión para lectores de pantalla); el texto animado va en `[data-typewriter-output]` con `aria-hidden`. `initTypewriter(doc, win)` recibe sus dependencias para probarse en Node; no hace nada con movimiento reducido o sin JS (queda la primera frase estática), pausa con la pestaña oculta y se detiene tras una vuelta completa (WCAG 2.2.2). La lógica pura (`nextTypewriterState`) se exporta con `module.exports` solo si existe `module`, así `index.js` sigue siendo un script clásico en el navegador y se prueba en Node.
 - `#faq` usa `<details>`/`<summary>` nativos, sin JS. Las respuestas con datos personales pendientes llevan `data-todo` (hoy solo `contacto`).
 - `styles/build.css` trae `backdrop-filter` interno de Tailwind (variables sin uso); por eso `test/css.test.js` revisa las fuentes de `styles/` y solo busca gradientes, píldoras y `box-shadow` en el compilado.
+- `.hero__highlight` es una clase compartida: la usan el `h1` del hero y el `h2` de `#sobre-mi`. `test/perfil.test.js` cubre el Perfil y `test/build-css.test.js` falla si `build.css` no trae los selectores `code-panel`/`principle` usados en `index.html` (build olvidado).
+- `.about__copy` y `.about__specs` en `about.css` quedaron sin uso tras el rediseño del Perfil. No se borran hasta tener el OK del dueño.
 - El menú móvil se controla con `aria-expanded`, `aria-controls="mobile-menu"` y la clase `is-open`; el breakpoint es `48rem`.
 - Cada proyecto se sirve en `/:proyecto`. `routes/proyectos.js` conecta la ruta con `middleware/validarProyecto.js`, que valida `req.params.proyecto` contra la allowlist en `data/proyectos.js` antes de llamar `controllers/proyectos.js`. El controlador sirve la página propia indicada por los datos o renderiza la plantilla dinámica; un slug fuera de la allowlist redirige 302 al index de presentación (`/`) y las rutas de varios segmentos no reconocidas continúan al fallback del index. `/proyectos/:proyecto` redirige 301 a `/:proyecto` y `/proyectos` a `/#proyectos`. Los enlaces de proyecto usan esa ruta pública; `views/proyectos/detalle.js` escapa todos los valores antes de renderizar.
 - Las imágenes se sirven por `/img` solo si su ruta está declarada en `data/imagenes.js`; cualquier otra responde 404. Para agregar imágenes, decláralas primero en ese archivo. Los logos del stack viven en `img/stack/<nombre>.svg` y se declaran en la lista fija `logosStack()` del mismo archivo; un logo nuevo exige: guardar el SVG (sin `<script>`, sin atributos `on*` ni `href` externos), declararlo y usarlo con `alt=""` porque el nombre va escrito al lado. `test/stack.test.js` lo verifica.
