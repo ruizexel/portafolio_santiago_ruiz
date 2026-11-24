@@ -4,7 +4,13 @@
    ============================================================================ */
 
 @layer components {
+  /* Cuadrícula sutil: patrón SVG (data URI) con líneas de 1px en --color-line.
+     Sin gradientes. Los data URI no pueden leer variables, por eso el color va en
+     línea (#2b3134 = --color-line). Permitido por la CSP: img-src 'self' data:. */
   .hero {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 .5H0M.5 0v48' fill='none' stroke='%232b3134' stroke-opacity='.35'/%3E%3C/svg%3E");
+    background-size: 48px 48px;
+    background-position: center top;
     padding-block-start: clamp(2.5rem, 7vw, 5rem);
     padding-block-end: clamp(4rem, 9vw, 7rem);
   }
@@ -29,6 +35,15 @@
   .hero__title {
     max-width: 18ch;
     margin-block-end: 1rem;
+  }
+
+  .hero__highlight {
+    color: var(--color-accent);
+    font-family: var(--font-serif);
+    font-size: 1.12em;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
 
   .hero__subtitle {

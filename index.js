@@ -172,12 +172,96 @@ function initFooterYear() {
   });
 }
 
-/* ---------------------------------------------------------- BOOTSTRAP */
-document.addEventListener("DOMContentLoaded", () => {
-  initNavScrollState();
-  initMobileMenu();
-  initNavActiveLink();
-  initReveal();
-  initContactForm();
-  initFooterYear();
+/* ---------------------------------------------------------- 7. TYPEWRITER */
+/* Lógica pura: dado el estado y las frases, devuelve el siguiente estado y la
+   espera (ms) antes del paso siguiente. Escribe, hace una pausa, borra y rota. */
+const TYPEWRITER_TIMING = { type: 55, hold: 1800, erase: 28, next: 350 };
+const INITIAL_TYPEWRITER_STATE = Object.freeze({
+  phraseIndex: 0,
+  charCount: 0,
+  phase: "typing",
+  delay: 0,
 });
+
+function nextTypewriterState(state, phrases) {
+  const { phraseIndex, charCount, phase } = state;
+  const length = phrases[phraseIndex].length;
+
+  if (phase === "typing") {
+    const count = charCount + 1;
+    return count >= length
+      ? { phraseIndex, charCount: length, phase: "erasing", delay: TYPEWRITER_TIMING.hold }
+      : { phraseIndex, charCount: count, phase, delay: TYPEWRITER_TIMING.type };
+  }
+
+  const count = charCount - 1;
+  return count > 0
+    ? { phraseIndex, charCount: count, phase, delay: TYPEWRITER_TIMING.erase }
+    : {
+        phraseIndex: (phraseIndex + 1) % phrases.length,
+        charCount: 0,
+        phase: "typing",
+        delay: TYPEWRITER_TIMING.next,
+      };
+}
+
+/* Escribe y borra las frases de [data-typewriter-phrase] en [data-typewriter-output].
+   Con movimiento reducido o sin JS queda la primera frase estática del HTML. */
+function initTypewriter() {
+  const root = document.querySelector("[data-typewriter]");
+  if (!root) return;
+
+  const output = root.querySelector("[data-typewriter-output]");
+  const phrases = Array.from(root.querySelectorAll("[data-typewriter-phrase]"))
+    .map((item) => item.textContent.trim())
+    .filter(Boolean);
+  if (!output || !phrases.length) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduceMotion.matches || phrases.length < 2) return;
+
+  root.classList.add("is-typing");
+  let state = INITIAL_TYPEWRITER_STATE;
+  let timer;
+
+  const tick = () => {
+    state = nextTypewriterState(state, phrases);
+    output.textContent = phrases[state.phraseIndex].slice(0, state.charCount);
+    timer = window.setTimeout(tick, state.delay);
+  };
+
+  const stop = () => window.clearTimeout(timer);
+
+  /* Pausa en pestañas ocultas y si el usuario activa movimiento reducido. */
+  document.addEventListener("visibilitychange", () => {
+    stop();
+    if (!document.hidden && !reduceMotion.matches) tick();
+  });
+  reduceMotion.addEventListener("change", (event) => {
+    if (!event.matches) return;
+    stop();
+    root.classList.remove("is-typing");
+    output.textContent = phrases[0];
+  });
+
+  output.textContent = "";
+  timer = window.setTimeout(tick, TYPEWRITER_TIMING.next);
+}
+
+/* ---------------------------------------------------------- BOOTSTRAP */
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", () => {
+    initNavScrollState();
+    initMobileMenu();
+    initNavActiveLink();
+    initReveal();
+    initContactForm();
+    initFooterYear();
+    initTypewriter();
+  });
+}
+
+/* En el navegador es un script clásico; en Node (pruebas) exporta la lógica pura. */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { nextTypewriterState, INITIAL_TYPEWRITER_STATE };
+}

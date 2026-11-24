@@ -10,9 +10,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/styles/build.css?v=4">
+  <link rel="stylesheet" href="/styles/build.css?v=5">
 </head>
 <body>
   <!--
@@ -38,6 +38,7 @@
           <li><a class="nav-link" href="#sobre-mi" data-nav-link>Sobre mí</a></li>
           <li><a class="nav-link" href="#stack" data-nav-link>Stack</a></li>
           <li><a class="nav-link" href="#proyectos" data-nav-link>Proyectos</a></li>
+          <li><a class="nav-link" href="#faq" data-nav-link>Preguntas</a></li>
           <li><a class="nav-link" href="#contacto" data-nav-link>Contacto</a></li>
         </ul>
       </nav>
@@ -67,6 +68,7 @@
         <li><a href="#sobre-mi" data-nav-link>Sobre mí</a></li>
         <li><a href="#stack" data-nav-link>Stack</a></li>
         <li><a href="#proyectos" data-nav-link>Proyectos</a></li>
+        <li><a href="#faq" data-nav-link>Preguntas</a></li>
         <li><a href="#contacto" data-nav-link>Contacto</a></li>
         <li>
           <a class="btn btn--outline btn--block" href="https://docs.google.com/document/d/13W79GPKaEl94FsCbUBVxR3oUgOZBWl1GejITNmlsciw/edit?usp=sharing" data-todo="cv">Ver CV</a>
@@ -85,10 +87,28 @@
         </p>
 
         <h1 class="hero__title" id="inicio-title">
-          Construyo la arquitectura lógica que hace que los sistemas funcionen.
+          Construyo la <em class="hero__highlight">arquitectura lógica</em> que hace que los sistemas funcionen.
         </h1>
 
         <p class="hero__subtitle">Desarrollador fullstack en formación con enfoque backend</p>
+
+        <figure class="terminal" data-typewriter>
+          <figcaption class="terminal__head">
+            <span class="terminal__label">que-hago.log</span>
+          </figcaption>
+          <div class="terminal__body">
+            <p class="terminal__line">
+              <span class="terminal__prompt" aria-hidden="true">$</span>
+              <span class="terminal__text" data-typewriter-output aria-hidden="true">Diseño APIs REST limpias y predecibles</span><span class="terminal__caret" aria-hidden="true"></span>
+            </p>
+            <ul class="sr-only" role="list">
+              <li data-typewriter-phrase>Diseño APIs REST limpias y predecibles</li>
+              <li data-typewriter-phrase>Controlo la concurrencia en operaciones críticas</li>
+              <li data-typewriter-phrase>Cuido la integridad de los datos con transacciones</li>
+              <li data-typewriter-phrase>Leo planes de ejecución antes de optimizar SQL</li>
+            </ul>
+          </div>
+        </figure>
 
         <p class="hero__manifesto">
           Priorizo la solidez de los fundamentos, la integridad de los datos y el manejo de concurrencia
@@ -649,11 +669,68 @@
       </div>
     </section>
 
-    <!-- 04 · Comunicación -->
+    <!-- 04 · Preguntas frecuentes -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <p class="section-tag" data-reveal>
+          <span>04 / Preguntas</span>
+          <span class="section-tag__line" aria-hidden="true"></span>
+        </p>
+
+        <header class="section__head" data-reveal>
+          <h2 class="section__title" id="faq-title">Preguntas frecuentes</h2>
+          <p class="section__intro">Lo que suele preguntarse al evaluar un perfil junior con enfoque backend.</p>
+        </header>
+
+        <div class="faq" data-reveal>
+          <details class="faq-item">
+            <summary class="faq-item__question">¿Estás disponible para una pasantía?</summary>
+            <p class="faq-item__answer">
+              Sí. Estoy abierto a pasantías técnicas a partir de 2027-1 y a roles fullstack junior con
+              enfoque backend. Cuéntame la necesidad del equipo y te respondo con mi disponibilidad concreta.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">¿Cuál es tu stack principal?</summary>
+            <p class="faq-item__answer">
+              En backend trabajo con Java y Spring Boot, y también con NestJS. Para la interfaz uso React,
+              Next.js y TypeScript. En datos, SQL y modelado relacional con foco en integridad y transacciones.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">¿Trabajas de forma remota o presencial?</summary>
+            <p class="faq-item__answer" data-todo="modalidad">
+              Puedo adaptarme a ambas modalidades. Si el equipo es presencial o híbrido, coordinamos
+              horarios y ciudad según el proceso.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">¿Qué estás aprendiendo en este momento?</summary>
+            <p class="faq-item__answer" data-todo="aprendizaje">
+              Profundizo en concurrencia, planes de ejecución de consultas SQL y pruebas automatizadas
+              para integración continua, además de seguir afinando mis proyectos con Next.js.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">¿Cómo puedo contactarte?</summary>
+            <p class="faq-item__answer">
+              Lo más directo es el <a href="#contacto">formulario de contacto</a> o los enlaces de la
+              sección de comunicación. Respondo por el mismo medio por el que escribas.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Comunicación -->
     <section class="section" id="contacto" aria-labelledby="contacto-title">
       <div class="container">
         <p class="section-tag" data-reveal>
-          <span>04 / Comunicación</span>
+          <span>05 / Comunicación</span>
           <span class="section-tag__line" aria-hidden="true"></span>
         </p>
 
@@ -782,6 +859,6 @@
     </div>
   </footer>
 
-  <script src="/index.js?v=4" defer></script>
+  <script src="/index.js?v=5" defer></script>
 </body>
 </html>

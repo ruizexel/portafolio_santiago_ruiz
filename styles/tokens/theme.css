@@ -14,11 +14,14 @@
 
    3. PROFUNDIDAD = borde de 1px + escalón de superficie.
       Prohibido: gradientes, sombras, backdrop-blur, glassmorphism, glow.
+      (La cuadrícula del hero es un patrón SVG de líneas de 1px, no un gradiente.)
 
    4. RADIOS: 2 / 4 / 6 / 8 px. Prohibidas las píldoras (999px).
       Los únicos círculos permitidos son los puntos de estado de 6px.
 
-   5. JERARQUÍA por escala tipográfica y espacio, no por color.
+   5. SERIF — solo para una palabra destacada en el título del hero (--font-serif).
+
+   6. JERARQUÍA por escala tipográfica y espacio, no por color.
       El texto usa --color-ink / --color-ink-muted / --color-ink-dim.
    ============================================================================ */
 
@@ -26,6 +29,7 @@
   /* Tipografía ------------------------------------------------------------ */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
 
   /* Superficies ----------------------------------------------------------- */
   --color-canvas: #0d0f10;
