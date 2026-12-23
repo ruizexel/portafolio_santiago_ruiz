@@ -5,7 +5,7 @@
    Orden: tokens → base → layouts → átomos → moléculas → organismos → utilidades
    ============================================================================ */
 
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 
 @import "./tokens/theme.css";
 
@@ -20,14 +20,16 @@
 @import "./components/atoms/button.css";
 @import "./components/atoms/badge.css";
 @import "./components/atoms/tag.css";
+@import "./components/atoms/stack-logo.css";
 @import "./components/atoms/status-dot.css";
 @import "./components/atoms/icon.css";
 @import "./components/atoms/field.css";
 
 @import "./components/molecules/brand.css";
 @import "./components/molecules/nav-link.css";
-@import "./components/molecules/stack-card.css";
+@import "./components/molecules/stack-group.css";
 @import "./components/molecules/project-card.css";
+@import "./components/molecules/gallery.css";
 @import "./components/molecules/contact-item.css";
 @import "./components/molecules/spec-list.css";
 @import "./components/molecules/form-field.css";
@@ -44,3 +46,8 @@
 
 @import "./utilities/animations.css";
 @import "./utilities/helpers.css";
+
+/* Escanear únicamente las vistas y el cliente que llegan al navegador. */
+@source "../index.html";
+@source "../index.js";
+@source "../views/proyectos";

@@ -20,9 +20,9 @@
   }
 
   h2 {
-    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    font-size: clamp(2rem, 4vw, 3rem);
     line-height: 1.15;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.04em;
   }
 
   h3 {

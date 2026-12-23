@@ -2,7 +2,7 @@
    MOLÉCULA · Panel de código (figure > figcaption + pre > code)
    Mismo lenguaje que .terminal: borde de 1px y superficie escalonada.
    Resaltado sobrio solo con la escala de texto: puntuación (dim), claves
-   (muted) y valores (ink). El cursor de bloque es jade, como el de la terminal;
+   (muted) y valores (ink). El cursor de bloque es azul, como el de la terminal;
    parpadea solo con CSS y se detiene con prefers-reduced-motion.
    ============================================================================ */
 

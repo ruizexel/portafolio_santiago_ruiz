@@ -10,17 +10,14 @@ const { imagenesPermitidas } = require("../data/imagenes");
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
-const LOGOS = [
-  "aws", "arch", "bash", "express", "figma", "firebase", "git", "grafana",
-  "html", "hibernate", "java", "javascript", "linux", "maven", "mongodb",
-  "mysql", "neovim", "nestjs", "nodejs", "npm", "obsidian", "postgresql",
-  "postman", "prisma", "python", "react", "supabase", "tailwind", "vite",
-];
+const LOGOS = fs.readdirSync(path.join(root, "img/stack"))
+  .filter((file) => file.endsWith(".svg"))
+  .map((file) => path.basename(file, ".svg"));
 
 const stackSection = () => {
   const from = html.indexOf('id="stack"');
   assert.notEqual(from, -1, "No se encontró #stack");
-  return html.slice(from, html.indexOf("</section>", from));
+  return html.slice(from, html.indexOf('id="proyectos"', from));
 };
 
 for (const name of LOGOS) {
@@ -43,22 +40,37 @@ for (const name of LOGOS) {
 
 test("cada <img> de #stack apunta a la allowlist y tiene alt vacío", () => {
   const imgs = [...stackSection().matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
-  assert.ok(imgs.length >= 20, `Se esperaban al menos 20 logos en #stack, hay ${imgs.length}`);
+  for (const logo of ["java", "javascript", "python", "nodejs", "nestjs", "mysql", "postgresql",
+    "mongodb", "html", "react", "git", "lambda", "supabase", "figma"]) {
+    assert.ok(imgs.some((img) => img.includes(`/img/stack/${logo}.svg`)), `Falta el logo de ${logo}`);
+  }
 
   for (const img of imgs) {
     const src = img.match(/src="([^"]+)"/);
     assert.ok(src && imagenesPermitidas.includes(src[1]), `src no permitido: ${img}`);
     assert.match(img, /alt=""/);
-    assert.match(img, /width="16"/);
-    assert.match(img, /height="16"/);
+    assert.match(img, /width="64"/);
+    assert.match(img, /height="64"/);
   }
 });
 
-test("#stack tiene la quinta tarjeta Entorno y herramientas", () => {
-  const section = stackSection();
-  const cards = section.match(/<article class="stack-card/g) || [];
-  assert.equal(cards.length, 5);
-  assert.match(section, /Entorno y herramientas/);
+test("#stack agrupa las tecnologías del CV debajo de cada categoría", () => {
+  const groups = [...stackSection().matchAll(/<h3 id="stack-[^"]+">([^<]+)<\/h3>\s*<ul[^>]*>([\s\S]*?)<\/ul>/g)];
+  assert.deepEqual(groups.map(([, title]) => title), [
+    "Lenguajes", "Backend", "Bases de datos", "Frontend", "Herramientas",
+    "Inteligencia artificial", "Nube", "Despliegue y servicios", "Diseño UX/UI", "Analítica web",
+  ]);
+  const examples = ["TypeScript", "Spring Boot", "MariaDB", "Thymeleaf", "Docker",
+    "MCP", "AWS Lambda", "Heroku", "Google Stitch", "GA4"];
+  groups.forEach(([, title, items], index) => {
+    const logos = [...items.matchAll(/<li class="tag stack-logo">([\s\S]*?)<\/li>/g)];
+    assert.ok(logos.length >= 2, title);
+    for (const [, logo] of logos) {
+      assert.match(logo, /<img class="tag__icon"/);
+      assert.match(logo, /<span class="stack-logo__name">[^<]+<\/span>/);
+    }
+    assert.ok(items.includes(examples[index]), `Falta ${examples[index]} en ${title}`);
+  });
 });
 
 test.describe("servidor de logos", () => {

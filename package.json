@@ -8,7 +8,13 @@
     "dev:server": "node --watch server.js",
     "build": "tailwindcss -i ./styles/main.css -o ./styles/build.css --minify",
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "test:security": "node --test test/security.test.js test/stack.test.js",
+    "verify": "npm run build && npm test && npm audit --audit-level=high",
+    "package:node": "npm run verify && node scripts/package-node.js node",
+    "test:package": "node scripts/check-package.js",
+    "package:aws": "npm run verify && node scripts/package-node.js aws",
+    "build:public": "npm run build && node scripts/build-public.js"
   },
   "engines": {
     "node": ">=20.1"

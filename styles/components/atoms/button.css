@@ -8,7 +8,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.7rem 1.35rem;
+    padding: 0.85rem 1.25rem;
     border: 1px solid var(--color-line-strong);
     border-radius: var(--radius-sm);
     background-color: var(--color-button);
@@ -25,7 +25,7 @@
   /* Base negra; el acento aparece solo al interactuar. */
   .btn--primary {
     background-color: var(--color-button);
-    border-color: var(--color-button);
+    border-color: var(--color-accent-strong);
     color: var(--color-ink);
   }
 

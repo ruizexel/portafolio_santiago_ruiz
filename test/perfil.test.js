@@ -40,7 +40,7 @@ test("el panel ahora.json tiene nombre accesible, rótulo aria-hidden y el JSON"
   const fig = perfil.match(/<figure[^>]*aria-label="[^"]+"[^>]*>[\s\S]*?<\/figure>/);
   assert.ok(fig, "El figure debe tener aria-label");
   assert.match(fig[0], /<[^>]*aria-hidden="true"[^>]*>ahora\.json</);
-  assert.match(fig[0], /act\. nov 2026/);
+  assert.match(fig[0], /act\. dic 2026/);
   const code = fig[0].match(/<pre[^>]*><code[^>]*>([\s\S]*?)<\/code><\/pre>/);
   assert.ok(code, "Debe haber <pre><code>");
   const text = decode(code[1]);

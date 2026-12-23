@@ -130,37 +130,30 @@ function initReveal() {
 }
 
 /* ---------------------------------------------------------- 5. CONTACT FORM */
-/* Validación local y mensaje de confirmación. No envía datos a ningún servidor. */
+/* El envío se completa en la aplicación de correo del visitante. */
 function initContactForm() {
   const form = document.querySelector("[data-contact-form]");
-  if (!form) return;
+  const email = document.querySelector("[data-contact-email]");
+  if (!form || !email) return;
 
   const status = form.querySelector("[data-form-status]");
   const message = form.querySelector("[data-form-message]");
 
-  const showStatus = (text, isError) => {
-    if (!status) return;
-    status.classList.toggle("form-status--error", Boolean(isError));
-    status.classList.add("is-visible");
-    if (message) message.textContent = text;
-  };
-
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    const fields = new FormData(form);
+    const subject = encodeURIComponent("Contacto desde el portafolio");
+    const body = encodeURIComponent(
+      `${fields.get("mensaje")}\n\n${fields.get("nombre")}\n${fields.get("correo")}`
+    );
+    window.location.href = `${email.href}?subject=${subject}&body=${body}`;
 
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    // TODO: conectar con Formspree, Netlify Forms o un endpoint propio.
-    showStatus("Mensaje registrado. Nos pondremos en contacto prontamente.", false);
-    form.reset();
+    if (message) message.textContent = "Si no se abre tu aplicación de correo, copia el mensaje y escríbeme directamente.";
+    status?.classList.add("is-visible");
   });
 
-  form.addEventListener("input", () => {
-    if (status) status.classList.remove("is-visible");
-  });
+  form.addEventListener("input", () => status?.classList.remove("is-visible"));
+  form.hidden = false;
 }
 
 /* ---------------------------------------------------------- 6. FOOTER YEAR */
@@ -283,6 +276,79 @@ function initTypewriter(doc = document, win = window) {
   if (canRun()) start();
 }
 
+/* Carrusel manual. Sin JS todas las capturas siguen en el documento. */
+function initGallery(doc = document) {
+  const gallery = doc.querySelector("[data-gallery]");
+  if (!gallery) return;
+
+  const track = gallery.querySelector("[data-gallery-track]");
+  const slides = Array.from(gallery.querySelectorAll("[data-gallery-slide]"));
+  const controls = gallery.querySelector("[data-gallery-controls]");
+  const previous = gallery.querySelector("[data-gallery-prev]");
+  const next = gallery.querySelector("[data-gallery-next]");
+  const count = gallery.querySelector("[data-gallery-count]");
+  if (slides.length < 2 || !track || !controls || !previous || !next || !count) return;
+
+  let current = 0;
+  const strip = doc.createElement("div");
+  strip.className = "gallery__thumbnails";
+  strip.setAttribute("role", "group");
+  strip.setAttribute("aria-label", "Elegir captura");
+  const thumbnails = slides.map((slide, i) => {
+    const image = slide.querySelector("img");
+    const button = doc.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", `Ver captura ${i + 1}. ${image.alt}`);
+    const thumbnail = doc.createElement("img");
+    thumbnail.alt = "";
+    thumbnail.src = image.src;
+    thumbnail.loading = "lazy";
+    button.append(thumbnail);
+    button.addEventListener("click", () => show(i));
+    strip.append(button);
+    return button;
+  });
+
+  function show(index) {
+    current = (index + slides.length) % slides.length;
+    track.style.translate = `${-100 * current}% 0`;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== current;
+      thumbnails[i].setAttribute("aria-pressed", String(i === current));
+    });
+    count.textContent = `${current + 1} / ${slides.length}`;
+  }
+
+  previous.addEventListener("click", () => show(current - 1));
+  next.addEventListener("click", () => show(current + 1));
+  gallery.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    show(current + (event.key === "ArrowLeft" ? -1 : 1));
+    if (track.contains(event.target) || strip.contains(event.target)) thumbnails[current].focus({ preventScroll: true });
+  });
+
+  let touchStart;
+  track.addEventListener("touchstart", (event) => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  track.addEventListener("touchend", (event) => {
+    if (!touchStart) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - touchStart.clientX;
+    const dy = end.clientY - touchStart.clientY;
+    touchStart = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+  });
+
+  gallery.setAttribute("aria-roledescription", "carrusel");
+  gallery.append(strip);
+  track.classList.add("is-ready");
+  show(0);
+  controls.hidden = false;
+}
+
 /* ---------------------------------------------------------- BOOTSTRAP */
 if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", () => {
@@ -293,10 +359,11 @@ if (typeof document !== "undefined") {
     initContactForm();
     initFooterYear();
     initTypewriter();
+    initGallery();
   });
 }
 
 /* En el navegador es un script clásico; en Node (pruebas) exporta la lógica pura. */
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { nextTypewriterState, initTypewriter, INITIAL_TYPEWRITER_STATE };
+  module.exports = { initGallery, nextTypewriterState, initTypewriter, INITIAL_TYPEWRITER_STATE };
 }

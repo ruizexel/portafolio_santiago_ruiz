@@ -6,7 +6,8 @@
 
 "use strict";
 
-const ASSET_VERSION = "8";
+const ASSET_VERSION = "15";
+const allowedImages = new Set(require("../../data/imagenes").imagenesPermitidas);
 
 function escapeHtml(value) {
   return String(value)
@@ -24,10 +25,10 @@ function safeUrl(value) {
   return "#";
 }
 
-/* Solo permite imágenes locales dentro de /img con extensión conocida. */
+/* Las capturas deben estar publicadas por el servidor. */
 function safeImageSrc(value) {
   const src = String(value);
-  if (!src.startsWith("/img/") || src.includes("..")) return "";
+  if (!allowedImages.has(src)) return "";
   if (!/\.(png|jpe?g|webp|avif)$/i.test(src)) return "";
   return escapeHtml(src);
 }
@@ -55,8 +56,10 @@ function renderGallery(gallery) {
       const caption = imagen.caption
         ? `<figcaption>${escapeHtml(imagen.caption)}</figcaption>`
         : "";
-      return `<figure class="project-detail__shot">
-        <img src="${src}" alt="${alt}" loading="lazy" decoding="async">
+      return `<figure class="gallery__slide" data-gallery-slide>
+        <a class="gallery__image" href="${src}" target="_blank" rel="noopener" title="Abrir captura en tamaño original">
+          <img src="${src}" alt="${alt}" loading="lazy" decoding="async">
+        </a>
         ${caption}
       </figure>`;
     })
@@ -64,9 +67,24 @@ function renderGallery(gallery) {
 
   if (!items) return "";
 
-  return `<section class="project-detail__gallery" aria-labelledby="capturas-title">
-    <h2 id="capturas-title">Capturas</h2>
-    <div class="project-detail__gallery-grid">${items}</div>
+  return `<section class="gallery" data-gallery aria-labelledby="capturas-title">
+    <header class="gallery__header flex flex-wrap items-center justify-between gap-3">
+      <h2 id="capturas-title">Capturas</h2>
+      <div class="gallery__controls" data-gallery-controls hidden>
+        <button class="btn btn--outline" type="button" data-gallery-prev aria-label="Captura anterior">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 12H4m7-7-7 7 7 7"/>
+          </svg>
+        </button>
+        <span class="gallery__count" data-gallery-count aria-live="polite" aria-atomic="true"></span>
+        <button class="btn btn--outline" type="button" data-gallery-next aria-label="Captura siguiente">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div class="gallery__slides" data-gallery-track>${items}</div>
   </section>`;
 }
 
@@ -118,7 +136,7 @@ function renderProyecto(proyecto, proyectos) {
   const next = proyectos[(index + 1) % proyectos.length];
 
   const title = escapeHtml(proyecto.title);
-  const version = escapeHtml(proyecto.version);
+  const version = proyecto.version ? escapeHtml(proyecto.version) : "";
   const period = escapeHtml(proyecto.period);
   const status = escapeHtml(proyecto.status);
   const summary = escapeHtml(proyecto.summary);
@@ -149,8 +167,8 @@ function renderProyecto(proyecto, proyectos) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title} | Santiago Ruiz</title>
   <meta name="description" content="${summary}">
-  <meta name="theme-color" content="#0d0f10">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230d0f10'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%234ac7a0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#030406">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23030406'/%3E%3Cpath d='M6 9l7 7-7 7M16 23h10' stroke='%23619aff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -164,8 +182,10 @@ function renderProyecto(proyecto, proyectos) {
   <header class="site-header" data-nav>
     <div class="container site-header__inner flex items-center gap-4 min-h-16">
       <a class="brand" href="/#inicio">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M4 7l9 9-9 9M16 25h12"/>
+        </svg>
         Santiago Ruiz
-        <span class="badge">Fullstack · Backend</span>
       </a>
 
       <nav class="site-nav hidden md:block mx-auto" aria-label="Navegación principal">
@@ -178,9 +198,15 @@ function renderProyecto(proyecto, proyectos) {
         </ul>
       </nav>
 
-      <div class="site-header__actions flex items-center gap-2 ms-auto md:ms-0">
-        <a class="btn btn--outline site-header__cv hidden md:inline-flex" href="https://docs.google.com/document/d/13W79GPKaEl94FsCbUBVxR3oUgOZBWl1GejITNmlsciw/edit?usp=sharing" data-todo="cv">
+      <div class="site-header__actions flex items-center ms-auto md:ms-0">
+        <a class="btn btn--outline site-header__cv hidden md:inline-flex" href="https://docs.google.com/document/d/1cnS9LXwla1IFRqHVzbCqKfOa0NDwGuyP/edit?usp=sharing&amp;ouid=109797222034209079083&amp;rtpof=true&amp;sd=true">
           Ver CV
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+          </svg>
+        </a>
+        <a class="btn btn--outline site-header__certificates hidden md:inline-flex" href="https://drive.google.com/drive/folders/1kaM6PxaIHWQbMsHMTxsODXJIsrgCW2sn?hl=es">
+          Certificados
           <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
           </svg>
@@ -204,8 +230,9 @@ function renderProyecto(proyecto, proyectos) {
         <li><a href="/#stack">Stack</a></li>
         <li><a href="/#proyectos">Proyectos</a></li>
         <li><a href="/#contacto">Contacto</a></li>
-        <li>
-          <a class="btn btn--outline btn--block" href="https://docs.google.com/document/d/13W79GPKaEl94FsCbUBVxR3oUgOZBWl1GejITNmlsciw/edit?usp=sharing" data-todo="cv">Ver CV</a>
+        <li class="flex items-center">
+          <a class="btn btn--outline btn--block" href="https://docs.google.com/document/d/1cnS9LXwla1IFRqHVzbCqKfOa0NDwGuyP/edit?usp=sharing&amp;ouid=109797222034209079083&amp;rtpof=true&amp;sd=true">Ver CV</a>
+          <a class="btn btn--outline btn--block site-header__certificates" href="https://drive.google.com/drive/folders/1kaM6PxaIHWQbMsHMTxsODXJIsrgCW2sn?hl=es">Certificados</a>
         </li>
       </ul>
     </nav>
@@ -224,7 +251,7 @@ function renderProyecto(proyecto, proyectos) {
 
         <header class="project-detail__hero">
           <p class="project-detail__eyebrow">
-            <span class="badge badge--signal">${version}</span>
+            ${version ? `<span class="badge badge--signal">${version}</span>` : ""}
             <span>${period}</span>
           </p>
 
@@ -236,19 +263,19 @@ function renderProyecto(proyecto, proyectos) {
           </ul>
 
           <div class="project-detail__actions">
-            <a class="btn btn--primary" href="${demo}"${todoAttribute(proyecto.demoKey)}>
+            ${demo !== "#" ? `<a class="btn btn--primary" href="${demo}">
               Ver demo
               <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
                 <circle cx="12" cy="12" r="3"/>
               </svg>
-            </a>
-            <a class="btn btn--outline" href="${repo}"${todoAttribute(proyecto.repoKey)}>
+            </a>` : ""}
+            ${repo !== "#" ? `<a class="btn btn--outline" href="${repo}">
               Ver repositorio
               <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
               </svg>
-            </a>
+            </a>` : ""}
             <a class="btn btn--outline" href="/#proyectos">
               Volver a proyectos
               <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -336,15 +363,13 @@ function renderProyecto(proyecto, proyectos) {
           <span class="status-dot" aria-hidden="true"></span>
           Disponible para pasantías / proyectos
         </p>
-        <p class="site-footer__copy">&copy; <span data-year>2026</span> Santiago Ruiz. Desarrollo fullstack con enfoque backend.</p>
+        <p class="site-footer__copy">&copy; <span data-year>2026</span> Santiago Ruiz. Desarrollo full stack con énfasis en backend.</p>
       </div>
 
       <nav aria-label="Enlaces sociales">
         <ul class="site-footer__links flex flex-wrap gap-5" role="list">
-          <li><a href="#" data-todo="github">GitHub</a></li>
-          <li><a href="#" data-todo="linkedin">LinkedIn</a></li>
-          <li><a href="#" data-todo="email">Email</a></li>
-          <li><a href="#" data-todo="gpg">GPG</a></li>
+          <li><a href="https://github.com/ruizexel">GitHub</a></li>
+          <li><a href="mailto:ruizgallegosantiago896@gmail.com">Email</a></li>
         </ul>
       </nav>
     </div>

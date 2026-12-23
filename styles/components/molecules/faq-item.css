@@ -5,7 +5,7 @@
 
 @layer components {
   .faq {
-    max-width: 48rem;
+    max-width: 100%;
     border-block-start: 1px solid var(--color-line);
   }
 

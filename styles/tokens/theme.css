@@ -3,14 +3,14 @@
    ----------------------------------------------------------------------------
    Reglas de uso de la paleta (leer antes de agregar un color):
 
-   1. UN SOLO ACENTO — jade (--color-accent).
+   1. UN SOLO ACENTO — azul (--color-accent).
       Solo para: enlaces en hover, fondo de botón en hover, foco, estado activo
       del nav, iconos de énfasis, el punto de disponibilidad, la palabra serif
       destacada del h1 del hero (y del h2 de #sobre-mi, vía .hero__highlight), el
       prompt/cursor de la terminal del hero y .code-panel__caret. Nunca como fondo
       grande ni como color base de un botón.
 
-   2. UN COLOR SEÑAL — ámbar (--color-signal).
+   2. UN COLOR SEÑAL — azul claro (--color-signal).
       Solo para metadatos: versiones de proyecto, estados y avisos puntuales.
       No compite con el acento porque nunca aparece junto a él en el mismo bloque.
 
@@ -38,31 +38,31 @@
   --font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
 
   /* Superficies ----------------------------------------------------------- */
-  --color-canvas: #0d0f10;
-  --color-button: #050607;
-  --color-surface-lowest: #08090a;
-  --color-surface-low: #131618;
-  --color-surface: #181b1d;
-  --color-surface-high: #1f2325;
-  --color-surface-highest: #272b2e;
+  --color-canvas: #030406;
+  --color-button: #000000;
+  --color-surface-lowest: #05070c;
+  --color-surface-low: #080c14;
+  --color-surface: #0b1220;
+  --color-surface-high: #0d192d;
+  --color-surface-highest: #132441;
 
   /* Bordes ---------------------------------------------------------------- */
-  --color-line: #2b3134;
-  --color-line-strong: #3d4549;
+  --color-line: #172e52;
+  --color-line-strong: #2b4d82;
 
   /* Texto ----------------------------------------------------------------- */
-  --color-ink: #e8e6e3;
-  --color-ink-muted: #a9aeab;
-  --color-ink-dim: #7e8481;
+  --color-ink: #f3f6fc;
+  --color-ink-muted: #a4b1c7;
+  --color-ink-dim: #879bb9;
 
   /* Acento ---------------------------------------------------------------- */
-  --color-accent: #4ac7a0;
-  --color-accent-strong: #2fa886;
-  --color-accent-ink: #04130e;
+  --color-accent: #619aff;
+  --color-accent-strong: #3278f6;
+  --color-accent-ink: #020a1a;
 
   /* Señal ---------------------------------------------------------------- */
-  --color-signal: #e0a458;
-  --color-signal-ink: #1a1206;
+  --color-signal: #97baff;
+  --color-signal-ink: #05132c;
 
   /* Radios ---------------------------------------------------------------- */
   --radius-xs: 2px;

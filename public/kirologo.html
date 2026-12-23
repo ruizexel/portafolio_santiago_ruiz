@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KiroLogo | Santiago Ruiz</title>
+  <meta name="description" content="Colaboré en el desarrollo y las pruebas de Fractales, el quinto mundo de un juego que enseña a programar dibujando con instrucciones en español.">
+  <meta name="theme-color" content="#030406">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23030406'/%3E%3Cpath d='M6 9l7 7-7 7M16 23h10' stroke='%23619aff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles/build.css?v=15">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-nav>
+    <div class="container site-header__inner flex items-center gap-4 min-h-16">
+      <a class="brand" href="/#inicio">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M4 7l9 9-9 9M16 25h12"/>
+        </svg>
+        Santiago Ruiz
+      </a>
+
+      <nav class="site-nav hidden md:block mx-auto" aria-label="Navegación principal">
+        <ul class="flex items-center gap-4 lg:gap-8" role="list">
+          <li><a class="nav-link" href="/#inicio">Inicio</a></li>
+          <li><a class="nav-link" href="/#sobre-mi">Sobre mí</a></li>
+          <li><a class="nav-link" href="/#stack">Stack</a></li>
+          <li><a class="nav-link" href="/#proyectos">Proyectos</a></li>
+          <li><a class="nav-link" href="/#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions flex items-center ms-auto md:ms-0">
+        <a class="btn btn--outline site-header__cv hidden md:inline-flex" href="https://docs.google.com/document/d/1cnS9LXwla1IFRqHVzbCqKfOa0NDwGuyP/edit?usp=sharing&amp;ouid=109797222034209079083&amp;rtpof=true&amp;sd=true">
+          Ver CV
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+          </svg>
+        </a>
+        <a class="btn btn--outline site-header__certificates hidden md:inline-flex" href="https://drive.google.com/drive/folders/1kaM6PxaIHWQbMsHMTxsODXJIsrgCW2sn?hl=es">
+          Certificados
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+          </svg>
+        </a>
+
+        <button class="nav-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg class="icon nav-toggle__open" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg class="icon nav-toggle__close" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" data-mobile-menu aria-label="Navegación móvil">
+      <ul role="list">
+        <li><a href="/#inicio">Inicio</a></li>
+        <li><a href="/#sobre-mi">Sobre mí</a></li>
+        <li><a href="/#stack">Stack</a></li>
+        <li><a href="/#proyectos">Proyectos</a></li>
+        <li><a href="/#contacto">Contacto</a></li>
+        <li class="flex items-center">
+          <a class="btn btn--outline btn--block" href="https://docs.google.com/document/d/1cnS9LXwla1IFRqHVzbCqKfOa0NDwGuyP/edit?usp=sharing&amp;ouid=109797222034209079083&amp;rtpof=true&amp;sd=true">Ver CV</a>
+          <a class="btn btn--outline btn--block site-header__certificates" href="https://drive.google.com/drive/folders/1kaM6PxaIHWQbMsHMTxsODXJIsrgCW2sn?hl=es">Certificados</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" class="pt-16" tabindex="-1">
+    <article class="project-detail" aria-labelledby="proyecto-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#proyectos">Proyectos</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">KiroLogo</span>
+        </nav>
+
+        <header class="project-detail__hero">
+          <p class="project-detail__eyebrow">
+            
+            <span>2026</span>
+          </p>
+
+          <h1 class="project-detail__title" id="proyecto-title">KiroLogo</h1>
+          <p class="project-detail__summary">Colaboré en el desarrollo y las pruebas de Fractales, el quinto mundo de un juego que enseña a programar dibujando con instrucciones en español.</p>
+
+          <ul class="tag-list" role="list">
+            <li class="tag tag--accent">TypeScript</li><li class="tag">Canvas 2D</li><li class="tag">Vitest</li>
+          </ul>
+
+          <div class="project-detail__actions">
+            <a class="btn btn--primary" href="https://kirologo.derocox.cloud">
+              Ver demo
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </a>
+            <a class="btn btn--outline" href="https://github.com/derocox-cloud/KiroLogo">
+              Ver repositorio
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </a>
+            <a class="btn btn--outline" href="/#proyectos">
+              Volver a proyectos
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <section class="gallery" data-gallery aria-labelledby="capturas-title">
+    <header class="gallery__header flex flex-wrap items-center justify-between gap-3">
+      <h2 id="capturas-title">Capturas</h2>
+      <div class="gallery__controls" data-gallery-controls hidden>
+        <button class="btn btn--outline" type="button" data-gallery-prev aria-label="Captura anterior">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 12H4m7-7-7 7 7 7"/>
+          </svg>
+        </button>
+        <span class="gallery__count" data-gallery-count aria-live="polite" aria-atomic="true"></span>
+        <button class="btn btn--outline" type="button" data-gallery-next aria-label="Captura siguiente">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div class="gallery__slides" data-gallery-track><figure class="gallery__slide" data-gallery-slide>
+        <a class="gallery__image" href="/img/kirologo/captura-demo.png" target="_blank" rel="noopener" title="Abrir captura en tamaño original">
+          <img src="/img/kirologo/captura-demo.png" alt="Interfaz de KiroLogo con el dibujo de referencia, el editor y el lienzo del jugador." loading="lazy" decoding="async">
+        </a>
+        <figcaption>Vista del juego KiroLogo. © 2026 derocox.cloud, licencia MIT.</figcaption>
+      </figure><figure class="gallery__slide" data-gallery-slide>
+        <a class="gallery__image" href="/img/kirologo/kirologo-mundos.png" target="_blank" rel="noopener" title="Abrir captura en tamaño original">
+          <img src="/img/kirologo/kirologo-mundos.png" alt="Selector de mundos de KiroLogo con los niveles iniciales y el mundo de fractales." loading="lazy" decoding="async">
+        </a>
+        <figcaption>Mundos y niveles · © 2026 derocox.cloud, licencia MIT.</figcaption>
+      </figure></div>
+  </section>
+
+        <div class="project-detail__layout">
+          <div class="project-detail__content">
+            <section class="project-detail__section" aria-labelledby="contexto-title">
+              <h2 id="contexto-title">Contexto</h2>
+              <p>El juego muestra cómo una tortuga traza una figura. El jugador escribe un programa inspirado en Logo para reproducirla. El equipo compartió el proyecto con la comunidad de AWS.</p>
+            </section>
+
+            <section class="project-detail__section" aria-labelledby="rol-title">
+              <h2 id="rol-title">Rol</h2>
+              <p>Desarrollo y pruebas en equipo del mundo 5, Fractales.</p>
+            </section>
+
+            <section class="project-detail__section" aria-labelledby="reto-title">
+              <h2 id="reto-title">Reto</h2>
+              <p>Convertir la recursión en algo que se pueda ver y probar. En un árbol, por ejemplo, cada rama vuelve a dibujar una versión más pequeña del mismo patrón.</p>
+            </section>
+
+            <section class="project-detail__section" aria-labelledby="solucion-title">
+              <h2 id="solucion-title">Solución</h2>
+              <p>Trabajé en los retos y las pruebas del mundo 5. Los niveles incluyen espirales, el copo de Koch y un árbol binario. Las pruebas comprueban las soluciones de referencia y las variantes que genera el juego.</p>
+            </section>
+
+            <section class="project-detail__section" aria-labelledby="resultado-title">
+              <h2 id="resultado-title">Resultado</h2>
+              <p>El mundo reúne cinco retos en los que el jugador puede comparar su dibujo con el modelo y ajustar las instrucciones hasta reproducirlo.</p>
+            </section>
+
+            
+          </div>
+
+          <aside class="project-detail__aside" aria-labelledby="ficha-title">
+            <h2 id="ficha-title">Ficha del proyecto</h2>
+            <dl class="project-detail__meta">
+              <div>
+                <dt>Rol</dt>
+                <dd>Desarrollo y pruebas en equipo del mundo 5, Fractales.</dd>
+              </div>
+              <div>
+                <dt>Periodo</dt>
+                <dd>2026</dd>
+              </div>
+              <div>
+                <dt>Estado</dt>
+                <dd>Código abierto</dd>
+              </div>
+              <div>
+      <dt>Stack</dt>
+      <dd>TypeScript, Canvas 2D, Vite, Vitest</dd>
+    </div>
+            </dl>
+
+            
+          </aside>
+        </div>
+
+        <nav class="project-detail__pager" aria-label="Otros proyectos">
+          <a href="/crm-ospina">
+            <span>Proyecto anterior</span>
+            <strong>CRM para Ospina Catering</strong>
+          </a>
+          <a href="/planificador-eventos">
+            <span>Siguiente proyecto</span>
+            <strong>Planificador de Eventos</strong>
+          </a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="site-footer__status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Disponible para pasantías / proyectos
+        </p>
+        <p class="site-footer__copy">&copy; <span data-year>2026</span> Santiago Ruiz. Desarrollo full stack con énfasis en backend.</p>
+      </div>
+
+      <nav aria-label="Enlaces sociales">
+        <ul class="site-footer__links flex flex-wrap gap-5" role="list">
+          <li><a href="https://github.com/ruizexel">GitHub</a></li>
+          <li><a href="mailto:ruizgallegosantiago896@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/index.js?v=15" defer></script>
+</body>
+</html>
