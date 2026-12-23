@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM para Ospina Catering | Santiago Ruiz</title>
+  <meta name="description" content="Desarrollé un CRM para preparar cotizaciones, administrar el catálogo y consultar el rendimiento de la página comercial durante la hackatón de la Universidad del Valle.">
+  <meta name="theme-color" content="#030406">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23030406'/%3E%3Cpath d='M6 9l7 7-7 7M16 23h10' stroke='%23619aff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles/build.css?v=15">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-nav>
+    <div class="container site-header__inner flex items-center gap-4 min-h-16">
+      <a class="brand" href="/#inicio">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M4 7l9 9-9 9M16 25h12"/>
+        </svg>
+        Santiago Ruiz
+      </a>
+
+      <nav class="site-nav hidden md:block mx-auto" aria-label="Navegación principal">
+        <ul class="flex items-center gap-4 lg:gap-8" role="list">
+          <li><a class="nav-link" href="/#inicio">Inicio</a></li>
+          <li><a class="nav-link" href="/#sobre-mi">Sobre mí</a></li>
+          <li><a class="nav-link" href="/#stack">Stack</a></li>
+          <li><a class="nav-link" href="/#proyectos">Proyectos</a></li>
+          <li><a class="nav-link" href="/#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions flex items-center ms-auto md:ms-0">
+        <a class="btn btn--outline site-header__cv hidden md:inline-flex" href="https://docs.google.com/document/d/1cnS9LXwla1IFRqHVzbCqKfOa0NDwGuyP/edit?usp=sharing&amp;ouid=109797222034209079083&amp;rtpof=true&amp;sd=true">
+          Ver CV
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+          </svg>
+        </a>
+        <a class="btn btn--outline site-header__certificates hidden md:inline-flex" href="https://drive.google.com/drive/folders/1kaM6PxaIHWQbMsHMTxsODXJIsrgCW2sn?hl=es">
+          Certificados
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+          </svg>
+        </a>
+
+        <button class="nav-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg class="icon nav-toggle__open" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg class="icon nav-toggle__close" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" data-mobile-menu aria-label="Navegación móvil">
+      <ul role="list">
+        <li><a href="/#inicio">Inicio</a></li>
+        <li><a href="/#sobre-mi">Sobre mí</a></li>
+        <li><a href="/#stack">Stack</a></li>
+        <li><a href="/#proyectos">Proyectos</a></li>
+        <li><a href="/#contacto">Contacto</a></li>
+        <li class="flex items-center">
+          <a class="btn btn--outline btn--block" href="https://docs.google.com/document/d/1cnS9LXwla1IFRqHVzbCqKfOa0NDwGuyP/edit?usp=sharing&amp;ouid=109797222034209079083&amp;rtpof=true&amp;sd=true">Ver CV</a>
+          <a class="btn btn--outline btn--block site-header__certificates" href="https://drive.google.com/drive/folders/1kaM6PxaIHWQbMsHMTxsODXJIsrgCW2sn?hl=es">Certificados</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" class="pt-16" tabindex="-1">
+    <article class="project-detail" aria-labelledby="proyecto-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#proyectos">Proyectos</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">CRM para Ospina Catering</span>
+        </nav>
+
+        <header class="project-detail__hero">
+          <p class="project-detail__eyebrow">
+            
+            <span>2026</span>
+          </p>
+
+          <h1 class="project-detail__title" id="proyecto-title">CRM para Ospina Catering</h1>
+          <p class="project-detail__summary">Desarrollé un CRM para preparar cotizaciones, administrar el catálogo y consultar el rendimiento de la página comercial durante la hackatón de la Universidad del Valle.</p>
+
+          <ul class="tag-list" role="list">
+            <li class="tag tag--accent">CRM</li><li class="tag">API de IA</li><li class="tag">SEO</li>
+          </ul>
+
+          <div class="project-detail__actions">
+            
+            <a class="btn btn--outline" href="https://github.com/ruizexel/ospina-crm-prototipo">
+              Ver repositorio
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </a>
+            <a class="btn btn--outline" href="/#proyectos">
+              Volver a proyectos
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <section class="gallery" data-gallery aria-labelledby="capturas-title">
+    <header class="gallery__header flex flex-wrap items-center justify-between gap-3">
+      <h2 id="capturas-title">Capturas</h2>
+      <div class="gallery__controls" data-gallery-controls hidden>
+        <button class="btn btn--outline" type="button" data-gallery-prev aria-label="Captura anterior">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 12H4m7-7-7 7 7 7"/>
+          </svg>
+        </button>
+        <span class="gallery__count" data-gallery-count aria-live="polite" aria-atomic="true"></span>
+        <button class="btn btn--outline" type="button" data-gallery-next aria-label="Captura siguiente">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div class="gallery__slides" data-gallery-track><figure class="gallery__slide" data-gallery-slide>
+        <a class="gallery__image" href="/img/crm-ospina/crm-inicio.png" target="_blank" rel="noopener" title="Abrir captura en tamaño original">
+          <img src="/img/crm-ospina/crm-inicio.png" alt="Panel de clientes, cotizaciones y próximos eventos." loading="lazy" decoding="async">
+        </a>
+        <figcaption>Prototipo · Resumen comercial</figcaption>
+      </figure><figure class="gallery__slide" data-gallery-slide>
+        <a class="gallery__image" href="/img/crm-ospina/crm-precios.png" target="_blank" rel="noopener" title="Abrir captura en tamaño original">
+          <img src="/img/crm-ospina/crm-precios.png" alt="Catálogo de platos con costos, precios y márgenes." loading="lazy" decoding="async">
+        </a>
+        <figcaption>Prototipo · Precios y reglas</figcaption>
+      </figure><figure class="gallery__slide" data-gallery-slide>
+        <a class="gallery__image" href="/img/crm-ospina/crm-herramientas.png" target="_blank" rel="noopener" title="Abrir captura en tamaño original">
+          <img src="/img/crm-ospina/crm-herramientas.png" alt="Panel de conexiones con servicios externos y el asistente de IA." loading="lazy" decoding="async">
+        </a>
+        <figcaption>Prototipo · Herramientas</figcaption>
+      </figure><figure class="gallery__slide" data-gallery-slide>
+        <a class="gallery__image" href="/img/crm-ospina/crm-trafico.png" target="_blank" rel="noopener" title="Abrir captura en tamaño original">
+          <img src="/img/crm-ospina/crm-trafico.png" alt="Gráfico de visitas diarias e indicadores de búsqueda y conversión." loading="lazy" decoding="async">
+        </a>
+        <figcaption>Prototipo · Tráfico de la web</figcaption>
+      </figure></div>
+  </section>
+
+        <div class="project-detail__layout">
+          <div class="project-detail__content">
+            <section class="project-detail__section" aria-labelledby="contexto-title">
+              <h2 id="contexto-title">Contexto</h2>
+              <p>Para cotizar un evento, el equipo comercial necesita consultar qué productos y recursos puede ofrecer. También necesita saber cómo llegan los posibles clientes a la página.</p>
+            </section>
+
+            <section class="project-detail__section" aria-labelledby="rol-title">
+              <h2 id="rol-title">Rol</h2>
+              <p>Desarrollo del CRM e integración de una API de inteligencia artificial.</p>
+            </section>
+
+            <section class="project-detail__section" aria-labelledby="reto-title">
+              <h2 id="reto-title">Reto</h2>
+              <p>Reunir la preparación de cotizaciones y el análisis de la página comercial en el mismo flujo de trabajo.</p>
+            </section>
+
+            <section class="project-detail__section" aria-labelledby="solucion-title">
+              <h2 id="solucion-title">Solución</h2>
+              <p>Conecté la gestión de productos y recursos con la generación de cotizaciones. Añadí un panel para administrar la página, revisar métricas de SEO y solicitar análisis y respuestas a través de una API de IA.</p>
+            </section>
+
+            <section class="project-detail__section" aria-labelledby="resultado-title">
+              <h2 id="resultado-title">Resultado</h2>
+              <p>El prototipo permite preparar una cotización a partir del catálogo y consultar las métricas de la página sin salir del CRM.</p>
+            </section>
+
+            
+          </div>
+
+          <aside class="project-detail__aside" aria-labelledby="ficha-title">
+            <h2 id="ficha-title">Ficha del proyecto</h2>
+            <dl class="project-detail__meta">
+              <div>
+                <dt>Rol</dt>
+                <dd>Desarrollo del CRM e integración de una API de inteligencia artificial.</dd>
+              </div>
+              <div>
+                <dt>Periodo</dt>
+                <dd>2026</dd>
+              </div>
+              <div>
+                <dt>Estado</dt>
+                <dd>Prototipo de hackatón</dd>
+              </div>
+              <div>
+      <dt>Stack</dt>
+      <dd>Integración de API de IA, Analítica web, SEO</dd>
+    </div>
+            </dl>
+
+            
+          </aside>
+        </div>
+
+        <nav class="project-detail__pager" aria-label="Otros proyectos">
+          <a href="/victus-caf">
+            <span>Proyecto anterior</span>
+            <strong>Victus CAF</strong>
+          </a>
+          <a href="/kirologo">
+            <span>Siguiente proyecto</span>
+            <strong>KiroLogo</strong>
+          </a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="site-footer__status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Disponible para pasantías / proyectos
+        </p>
+        <p class="site-footer__copy">&copy; <span data-year>2026</span> Santiago Ruiz. Desarrollo full stack con énfasis en backend.</p>
+      </div>
+
+      <nav aria-label="Enlaces sociales">
+        <ul class="site-footer__links flex flex-wrap gap-5" role="list">
+          <li><a href="https://github.com/ruizexel">GitHub</a></li>
+          <li><a href="mailto:ruizgallegosantiago896@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/index.js?v=15" defer></script>
+</body>
+</html>

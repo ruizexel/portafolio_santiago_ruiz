@@ -1,0 +1,62 @@
+/* ============================================================================
+   MOLÉCULA · Terminal
+   Caja con borde de 1px y superficie escalonada. El texto lo escribe
+   initTypewriter() en [data-typewriter-output]; sin JS queda la primera frase.
+   ============================================================================ */
+
+@layer components {
+  .terminal {
+    margin-block: 1.25rem 2rem;
+  }
+
+  .terminal__line {
+    min-height: 3.2em; /* reserva dos líneas: el bloque no salta al escribir */
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .terminal__prompt {
+    margin-inline-end: 0.625rem;
+    color: var(--color-accent);
+    user-select: none;
+  }
+
+  .terminal__text {
+    overflow-wrap: anywhere;
+  }
+
+  .terminal__caret {
+    display: none;
+    width: 0.5em;
+    height: 1.1em;
+    margin-inline-start: 0.15em;
+    vertical-align: text-bottom;
+    background-color: var(--color-accent);
+  }
+
+  .terminal.is-typing .terminal__caret {
+    display: inline-block;
+    animation: terminal-blink 1.06s steps(1) infinite;
+  }
+
+  @media (30rem <= width < 48rem), (min-width: 54rem) {
+    .terminal__line {
+      min-height: 1.6em;
+    }
+  }
+
+  @keyframes terminal-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .terminal.is-typing .terminal__caret {
+      animation: none;
+    }
+  }
+}

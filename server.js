@@ -16,7 +16,6 @@ const proyectosRouter = require("./routes/proyectos");
 
 const app = express();
 const ROOT = __dirname;
-const PORT = Number(process.env.PORT || process.argv[2]) || 3000;
 
 app.disable("x-powered-by");
 
@@ -41,13 +40,22 @@ app.use((req, res, next) => {
       "font-src https://fonts.gstatic.com",
       "img-src 'self' data:",
       "script-src 'self'",
+      "connect-src 'none'",
+      "frame-src 'none'",
       "object-src 'none'",
-      "base-uri 'self'",
-      "form-action 'self'",
+      "base-uri 'none'",
+      "form-action 'none'",
       "frame-ancestors 'self'",
     ].join("; ")
   );
+  if (req.method !== "GET" && req.method !== "HEAD") return res.sendStatus(404);
   next();
+});
+
+/* Sonda de disponibilidad del hosting, sin información de entorno. */
+app.get("/healthz", (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.json({ status: "ok" });
 });
 
 const sendHtml = (res, file) => {
@@ -70,9 +78,6 @@ app.get("/styles/build.css", (req, res) =>
 const imagenes = new Set(imagenesPermitidas);
 
 app.use("/img", (req, res) => {
-  /* Las imágenes solo se leen; cualquier otro método responde 404. */
-  if (req.method !== "GET" && req.method !== "HEAD") return res.sendStatus(404);
-
   const src = `/img${req.path}`;
   if (!imagenes.has(src)) return res.sendStatus(404);
 
@@ -84,24 +89,36 @@ app.use("/img", (req, res) => {
 app.use(indexRouter);
 app.use(proyectosRouter);
 
-/* Fallback: solo GET/HEAD desconocidos vuelven al index; el resto es 404. */
+/* Las rutas de presentación desconocidas vuelven al index. */
 app.use((req, res) => {
-  if (req.method !== "GET" && req.method !== "HEAD") return res.sendStatus(404);
   sendHtml(res, path.join(ROOT, "index.html"));
 });
 
 /* Error handler: evita filtrar stack traces al cliente. */
 app.use((error, req, res, next) => {
-  console.error(error);
   if (res.headersSent) return next(error);
+  res.setHeader("Cache-Control", "no-store");
+  if (error.status === 400 || error.status === 404 || error.status === 416) {
+    return res.sendStatus(error.status);
+  }
+  console.error("Error interno del servidor", error.name, error.code);
   res.status(500).type("text/plain").send("Error interno del servidor");
 });
 
 /* Solo escucha cuando se ejecuta directamente; Vercel importa el app. */
 if (require.main === module) {
-  const server = app.listen(PORT, () => {
+  const PORT = Number(process.env.PORT ?? process.argv[2] ?? 3000);
+  if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+    throw new Error("PORT debe ser un entero entre 1 y 65535");
+  }
+  const server = app.listen(PORT, process.env.BIND_ADDRESS || undefined);
+  server.once("listening", () => {
     console.log(`Portafolio disponible en http://localhost:${PORT}`);
   });
+
+  const shutdown = () => server.close();
+  process.once("SIGTERM", shutdown);
+  process.once("SIGINT", shutdown);
 
   server.on("error", (error) => {
     if (error.code === "EADDRINUSE") {

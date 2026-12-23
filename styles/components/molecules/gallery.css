@@ -1,0 +1,106 @@
+/* Galería de proyecto. Sin JS se muestran todas las capturas en orden. */
+@layer components {
+  .gallery {
+    margin-block-start: 2rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-low);
+    overflow: hidden;
+  }
+
+  .gallery__header {
+    padding: 0.875rem clamp(0.75rem, 2vw, 1.5rem);
+  }
+
+  .gallery__header h2 {
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+  }
+
+  .gallery__controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .gallery__controls .btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+  }
+
+  .gallery__count {
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .gallery__slides.is-ready {
+    display: flex;
+    touch-action: pan-y pinch-zoom;
+    transition: translate 320ms ease-in-out;
+  }
+
+  .gallery__slides.is-ready .gallery__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+
+  .gallery__thumbnails {
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.375rem, 1vw, 0.875rem);
+    padding: 0.875rem;
+    border-block-start: 1px solid var(--color-line);
+  }
+
+  .gallery__thumbnails button {
+    width: 7rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    aspect-ratio: 16 / 10;
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.65;
+  }
+
+  .gallery__thumbnails button:is(:hover, [aria-pressed="true"]) {
+    opacity: 1;
+    border-color: var(--color-accent);
+  }
+
+  .gallery__thumbnails img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery__slides.is-ready {
+      transition: none;
+    }
+  }
+
+  .gallery__image {
+    display: block;
+    cursor: zoom-in;
+    outline-offset: -3px;
+  }
+
+  .gallery__slide img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 65svh;
+    object-fit: contain;
+    background-color: var(--color-canvas);
+    border-block: 1px solid var(--color-line);
+  }
+
+  .gallery__slide figcaption {
+    padding: 1rem clamp(0.75rem, 2vw, 1.5rem);
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+  }
+}

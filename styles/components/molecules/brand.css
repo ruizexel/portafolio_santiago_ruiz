@@ -18,7 +18,11 @@
     color: var(--color-accent);
   }
 
-  .brand .badge {
-    pointer-events: none;
+  .brand__mark {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
   }
 }

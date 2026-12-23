@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planificador de Eventos | Santiago Ruiz</title>
+  <meta name="description" content="Planificador de Eventos para organizar tareas, controlar las horas disponibles y seguir el avance de cada evento con React y Spring Boot.">
+  <meta name="theme-color" content="#030406">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23030406'/%3E%3Cpath d='M6 9l7 7-7 7M16 23h10' stroke='%23619aff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles/build.css?v=15">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-nav>
+    <div class="container site-header__inner flex items-center gap-4 min-h-16">
+      <a class="brand" href="/#inicio">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M4 7l9 9-9 9M16 25h12"/>
+        </svg>
+        Santiago Ruiz
+      </a>
+
+      <nav class="site-nav hidden md:block mx-auto" aria-label="Navegación principal">
+        <ul class="flex items-center gap-4 lg:gap-8" role="list">
+          <li><a class="nav-link" href="/#inicio">Inicio</a></li>
+          <li><a class="nav-link" href="/#sobre-mi">Sobre mí</a></li>
+          <li><a class="nav-link" href="/#stack">Stack</a></li>
+          <li><a class="nav-link" href="/#proyectos">Proyectos</a></li>
+          <li><a class="nav-link" href="/#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions flex items-center ms-auto md:ms-0">
+        <a class="btn btn--outline site-header__cv hidden md:inline-flex" href="https://docs.google.com/document/d/1cnS9LXwla1IFRqHVzbCqKfOa0NDwGuyP/edit?usp=sharing&amp;ouid=109797222034209079083&amp;rtpof=true&amp;sd=true">
+          Ver CV
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+          </svg>
+        </a>
+        <a class="btn btn--outline site-header__certificates hidden md:inline-flex" href="https://drive.google.com/drive/folders/1kaM6PxaIHWQbMsHMTxsODXJIsrgCW2sn?hl=es">
+          Certificados
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+          </svg>
+        </a>
+
+        <button class="nav-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg class="icon nav-toggle__open" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg class="icon nav-toggle__close" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" data-mobile-menu aria-label="Navegación móvil">
+      <ul role="list">
+        <li><a href="/#inicio">Inicio</a></li>
+        <li><a href="/#sobre-mi">Sobre mí</a></li>
+        <li><a href="/#stack">Stack</a></li>
+        <li><a href="/#proyectos">Proyectos</a></li>
+        <li><a href="/#contacto">Contacto</a></li>
+        <li class="flex items-center">
+          <a class="btn btn--outline btn--block" href="https://docs.google.com/document/d/1cnS9LXwla1IFRqHVzbCqKfOa0NDwGuyP/edit?usp=sharing&amp;ouid=109797222034209079083&amp;rtpof=true&amp;sd=true">Ver CV</a>
+          <a class="btn btn--outline btn--block site-header__certificates" href="https://drive.google.com/drive/folders/1kaM6PxaIHWQbMsHMTxsODXJIsrgCW2sn?hl=es">Certificados</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" class="pt-16" tabindex="-1">
+    <article class="project-detail" aria-labelledby="proyecto-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="/#inicio">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#proyectos">Proyectos</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Planificador de Eventos</span>
+        </nav>
+
+        <header class="project-detail__hero">
+          <p class="project-detail__eyebrow">
+            <span class="badge badge--signal">Proyecto integrador</span>
+            <span>2026</span>
+          </p>
+
+          <h1 class="project-detail__title" id="proyecto-title">Planificador de Eventos</h1>
+          <p class="project-detail__summary">
+            Una agenda para organizadores independientes que trabajan en varios eventos a la vez.
+            Permite dividir cada evento en tareas, calcular cuánto tiempo queda libre cada día
+            y reprogramar el trabajo cuando se supera el límite de horas.
+          </p>
+
+          <ul class="tag-list" role="list">
+            <li class="tag tag--accent">React</li>
+            <li class="tag">Spring Boot</li>
+            <li class="tag">PostgreSQL</li>
+            <li class="tag tag--accent">JWT</li>
+            <li class="tag">Docker</li>
+          </ul>
+
+          <div class="project-detail__actions">
+            <a class="btn btn--primary" href="https://planificador-eventos-frontend-ten.vercel.app">
+              Ver demo
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </a>
+            <a class="btn btn--outline" href="https://github.com/univalle-team-proyecto-integrador/planificador-eventos-frontend">
+              Repo frontend
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </a>
+            <a class="btn btn--outline" href="https://github.com/univalle-team-proyecto-integrador/planificador-eventos-backend">
+              Repo backend
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </a>
+            <a class="btn btn--outline" href="/#proyectos">
+              Volver a proyectos
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <section class="gallery" data-gallery aria-labelledby="capturas-title">
+          <header class="gallery__header flex flex-wrap items-center justify-between gap-3">
+            <h2 id="capturas-title">Recorrido</h2>
+            <div class="gallery__controls" data-gallery-controls hidden>
+              <button class="btn btn--outline" type="button" data-gallery-prev aria-label="Captura anterior">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M20 12H4m7-7-7 7 7 7"/>
+                </svg>
+              </button>
+              <span class="gallery__count" data-gallery-count aria-live="polite" aria-atomic="true"></span>
+              <button class="btn btn--outline" type="button" data-gallery-next aria-label="Captura siguiente">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 12h16m-7-7 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+          <div class="gallery__slides" data-gallery-track>
+            <figure class="gallery__slide" data-gallery-slide>
+              <a class="gallery__image" href="/img/planificador_eventos/login.png" target="_blank" rel="noopener" title="Abrir captura en tamaño original">
+                <img src="/img/planificador_eventos/login.png" alt="Formulario de acceso con correo y contraseña." loading="lazy" decoding="async">
+              </a>
+              <figcaption>Inicio de sesión · Accede a la agenda de tu cuenta.</figcaption>
+            </figure>
+            <figure class="gallery__slide" data-gallery-slide>
+              <a class="gallery__image" href="/img/planificador_eventos/configuracion.png" target="_blank" rel="noopener" title="Abrir captura en tamaño original">
+                <img src="/img/planificador_eventos/configuracion.png" alt="Ajuste del máximo de horas que se pueden reservar por día." loading="lazy" decoding="async">
+              </a>
+              <figcaption>Configuración · Define cuántas horas puedes dedicar a tus eventos cada día.</figcaption>
+            </figure>
+            <figure class="gallery__slide" data-gallery-slide>
+              <a class="gallery__image" href="/img/planificador_eventos/crearEvento.png" target="_blank" rel="noopener" title="Abrir captura en tamaño original">
+                <img src="/img/planificador_eventos/crearEvento.png" alt="Formulario con nombre, tipo de evento, cliente, fecha y lugar." loading="lazy" decoding="async">
+              </a>
+              <figcaption>Nuevo evento · Registra los datos del cliente, la fecha y el lugar.</figcaption>
+            </figure>
+            <figure class="gallery__slide" data-gallery-slide>
+              <a class="gallery__image" href="/img/planificador_eventos/progreso.png" target="_blank" rel="noopener" title="Abrir captura en tamaño original">
+                <img src="/img/planificador_eventos/progreso.png" alt="Resumen de gestiones, horas y avance de los eventos." loading="lazy" decoding="async">
+              </a>
+              <figcaption>Progreso · Revisa el avance y las horas pendientes de cada evento.</figcaption>
+            </figure>
+            <figure class="gallery__slide" data-gallery-slide>
+              <a class="gallery__image" href="/img/planificador_eventos/hoy.png" target="_blank" rel="noopener" title="Abrir captura en tamaño original">
+                <img src="/img/planificador_eventos/hoy.png" alt="Panel de hoy con horas disponibles, comprometidas y libres." loading="lazy" decoding="async">
+              </a>
+              <figcaption>Hoy · Consulta la carga del día y el tiempo que queda libre.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <div class="project-detail__layout">
+          <div class="project-detail__content">
+            <section class="project-detail__section" aria-labelledby="contexto-title">
+              <h2 id="contexto-title">Una agenda para varios eventos</h2>
+              <p>
+                Un organizador puede tener tiempo para preparar una boda o una conferencia por separado
+                y quedarse sin horas cuando coinciden. Por eso el planificador calcula la carga de trabajo
+                por persona y por día, sumando las tareas de todos sus eventos.
+              </p>
+              <p>
+                Mi trabajo abarcó la interfaz en React, la API en Spring Boot y el modelo de datos en
+                PostgreSQL. El reto principal fue que el panel de hoy y el detalle de cada evento mostraran
+                la misma disponibilidad al mover una tarea de fecha.
+              </p>
+            </section>
+
+            <section class="project-detail__section" aria-labelledby="arquitectura-title">
+              <h2 id="arquitectura-title">Cómo se conectan los dos repositorios</h2>
+              <div class="project-detail__highlights">
+                <article class="project-detail__highlight">
+                  <h3>Frontend · React y Vite</h3>
+                  <p>
+                    React Router organiza el acceso, la agenda, los eventos y la configuración.
+                    El panel de hoy consulta las tareas con la fecha local. Al reprogramar una,
+                    la vista espera la confirmación del servidor antes de mostrar la nueva fecha.
+                  </p>
+                  <a class="project-detail__repo" href="https://github.com/univalle-team-proyecto-integrador/planificador-eventos-frontend">Explorar el frontend en GitHub</a>
+                </article>
+                <article class="project-detail__highlight">
+                  <h3>Backend · Java y Spring Boot</h3>
+                  <p>
+                    La API identifica al organizador con su token JWT y consulta sus tareas en PostgreSQL.
+                    Para calcular las horas ocupadas suma las pendientes y las pospuestas. Las completadas
+                    dejan de consumir tiempo disponible.
+                  </p>
+                  <a class="project-detail__repo" href="https://github.com/univalle-team-proyecto-integrador/planificador-eventos-backend">Explorar el backend en GitHub</a>
+                </article>
+              </div>
+            </section>
+
+            <section class="project-detail__section" aria-labelledby="limite-title">
+              <h2 id="limite-title">Qué pasa si una tarea no cabe</h2>
+              <p>
+                Imagina que tienes un límite de cinco horas y ya reservaste tres. Al mover otra tarea
+                de tres horas a ese día, la agenda quedaría una hora por encima del límite.
+              </p>
+              <dl class="spec-list grid grid-cols-2 gap-4 sm:grid-cols-4">
+                <div class="spec"><dt>Límite diario</dt><dd>5 h</dd></div>
+                <div class="spec"><dt>Ya reservadas</dt><dd>3 h</dd></div>
+                <div class="spec"><dt>Nueva tarea</dt><dd>3 h</dd></div>
+                <div class="spec"><dt>Excedente</dt><dd>1 h</dd></div>
+              </dl>
+              <p>
+                La petición <code>PATCH /api/subtareas/{id}/reprogramar</code> recibe un
+                <strong>HTTP 409</strong> con el excedente. La tarea conserva su fecha original.
+                Puedes elegir otro día o reducir la duración a dos horas. En ese caso la API guarda
+                el cambio y devuelve la tarea actualizada con <strong>HTTP 200</strong>.
+              </p>
+            </section>
+
+            <section class="project-detail__section" aria-labelledby="pruebas-title">
+              <h2 id="pruebas-title">Pruebas y despliegue</h2>
+              <p>
+                Las pruebas del backend usan una base H2 en memoria para comprobar las reglas de la
+                agenda sin depender de Supabase. En desarrollo, el frontend permite simular la
+                reprogramación para revisar cómo responde la interfaz ante un conflicto de horas.
+              </p>
+              <p>
+                Vercel sirve el frontend y Render ejecuta la API en un contenedor Docker.
+                Swagger documenta las operaciones disponibles y los datos que espera cada una.
+              </p>
+            </section>
+          </div>
+
+          <aside class="project-detail__aside" aria-labelledby="ficha-title">
+            <h2 id="ficha-title">Ficha técnica</h2>
+            <dl class="project-detail__meta">
+              <div>
+                <dt>Rol</dt>
+                <dd>Desarrollo full stack</dd>
+              </div>
+              <div>
+                <dt>Periodo</dt>
+                <dd>2026</dd>
+              </div>
+              <div>
+                <dt>Frontend</dt>
+                <dd>React 19 · JavaScript · React Router 7 · Vite 8 · Tailwind CSS 4</dd>
+              </div>
+              <div>
+                <dt>Backend</dt>
+                <dd>Java 21 · Spring Boot · Spring Data JPA · Hibernate · JWT</dd>
+              </div>
+              <div>
+                <dt>Datos y despliegue</dt>
+                <dd>PostgreSQL · Supabase · Docker · Render · Vercel</dd>
+              </div>
+            </dl>
+            <div class="project-detail__aside-links">
+              <h3>API</h3>
+              <ul role="list">
+                <li><a class="project-detail__aside-link" href="https://planificador-eventos-backend-1.onrender.com/swagger-ui.html">Documentación en Swagger</a></li>
+                <li><a class="project-detail__aside-link" href="https://planificador-eventos-backend-1.onrender.com/api/health">Estado del servicio</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="project-detail__pager" aria-label="Otros proyectos">
+          <a href="/kirologo">
+            <span>Proyecto anterior</span>
+            <strong>KiroLogo</strong>
+          </a>
+          <a href="/victus-caf">
+            <span>Siguiente proyecto</span>
+            <strong>Victus CAF</strong>
+          </a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="site-footer__status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Disponible para pasantías / proyectos
+        </p>
+        <p class="site-footer__copy">&copy; <span data-year>2026</span> Santiago Ruiz. Desarrollo full stack con énfasis en backend.</p>
+      </div>
+
+      <nav aria-label="Enlaces sociales">
+        <ul class="site-footer__links flex flex-wrap gap-5" role="list">
+          <li><a href="https://github.com/ruizexel">GitHub</a></li>
+          <li><a href="mailto:ruizgallegosantiago896@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/index.js?v=15" defer></script>
+</body>
+</html>

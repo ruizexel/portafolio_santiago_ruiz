@@ -16,131 +16,108 @@ const proyectos = [
   {
     slug: "victus-caf",
     title: "Victus CAF",
-    version: "v1.2.0",
-    period: "2025",
-    status: "Proyecto académico en evolución",
-    summary:
-      "Plataforma con arquitectura desacoplada: backend robusto en Spring Boot, autenticación delegada con Firebase Authentication, persistencia gestionada en Supabase PostgreSQL e interfaz reactiva en React con TypeScript.",
-    context:
-      "Victus CAF nace como una plataforma para centralizar la operación de un centro de acondicionamiento físico: usuarios, autenticación y datos de entrenamiento en un solo flujo. El objetivo era separar con claridad la lógica de negocio de la interfaz y evitar que el cliente conociera detalles de persistencia.",
-    role: "Fullstack: API, autenticación e integración del cliente.",
-    challenge:
-      "Unificar autenticación, persistencia y UI sin acoplar las capas ni duplicar reglas de negocio entre el cliente y el servidor.",
-    solution:
-      "API REST en Spring Boot con validaciones y códigos de estado coherentes; Firebase Authentication para delegar identidad; Supabase PostgreSQL como persistencia gestionada; cliente React con TypeScript y contratos tipados.",
-    result:
-      "Base desacoplada con contratos claros entre cliente y servidor, autenticación delegada y espacio para escalar módulos sin reescribir la API.",
-    tags: ["Spring Boot", "Supabase PostgreSQL", "React", "TypeScript", "Firebase Auth"],
-    stack: [
-      "Java",
-      "Spring Boot",
-      "Spring Web",
-      "Supabase PostgreSQL",
-      "Firebase Authentication",
-      "React",
-      "TypeScript",
-      "Vite",
-    ],
-    demo: "#",
-    demoKey: "demo-victus",
-    repo: "#",
-    repoKey: "repo-victus",
-  },
-  {
-    slug: "notificaciones-eventos",
-    title: "Microservicio de Notificaciones y Eventos",
-    version: "v0.9.4",
-    period: "2025",
-    status: "Prototipo funcional",
-    summary:
-      "Módulo reactivo desacoplado para despacho asíncrono de alertas transaccionales. Empleo de RabbitMQ para amortiguar picos de carga con reintentos exponenciales, caching de plantillas en Redis y persistencia de auditoría de payloads en AWS S3.",
-    context:
-      "Las alertas transaccionales de un sistema crecen en ráfagas y no siempre toleran acoplarse al request principal. El microservicio se diseñó para recibir eventos, encolarlos y despacharlos sin bloquear la operación que los origina.",
-    role: "Backend: diseño del flujo asíncrono y de la persistencia de auditoría.",
-    challenge:
-      "Absorber picos de eventos sin perder mensajes, evitar reintentos infinitos y conservar evidencia de cada payload procesado.",
-    solution:
-      "Cola RabbitMQ con reintentos exponenciales y dead-letter queue; caché de plantillas en Redis; auditoría de payloads en AWS S3; configuración externalizada con Spring Cloud.",
-    result:
-      "Despacho tolerante a fallos, con trazabilidad completa de cada evento y desacoplamiento del servicio que genera las alertas.",
-    tags: ["Java", "RabbitMQ", "Redis", "AWS S3", "Spring Cloud"],
-    stack: ["Java", "Spring Boot", "Spring Cloud", "RabbitMQ", "Redis", "AWS S3", "Docker"],
-    demo: "#",
-    demoKey: "demo-notificaciones",
-    repo: "#",
-    repoKey: "repo-notificaciones",
-  },
-  {
-    slug: "reservas-academicas",
-    title: "Sistema de Reservas y Disponibilidad Académica",
-    version: "v2.0.1",
-    period: "2025",
+    period: "2026",
     status: "Proyecto académico",
     summary:
-      "Motor de reserva de aulas y laboratorios universitarios. Algoritmo de validación temporal para evitar solapamientos de bloques horarios y consultas nativas SQL indexadas que redujeron el tiempo de respuesta un 60% bajo carga concurrente simulada en Postman.",
+      "Plataforma para gestionar los contratos, los pagos y el acceso de los clientes de un gimnasio, junto con sus evaluaciones físicas y entrenadores.",
     context:
-      "La reserva de aulas y laboratorios universitarios exige reglas claras sobre bloques horarios, disponibilidad y solapamientos. El sistema concentra esas reglas en el backend para que cualquier cliente obtenga la misma respuesta.",
-    role: "Backend: modelo de datos, validación temporal y optimización de consultas.",
+      "En recepción importa saber si un cliente puede entrar. En el área de entrenamiento interesa consultar sus evaluaciones y quién lo acompaña. Las dos consultas parten de la misma ficha de cliente.",
+    role: "Desarrollo full stack con énfasis en el backend.",
     challenge:
-      "Evitar solapamientos de bloques horarios bajo solicitudes concurrentes y mantener consultas rápidas sobre un calendario compartido.",
+      "Relacionar los datos de cada cliente con sus contratos, pagos y evaluaciones, y controlar el acceso a la aplicación.",
     solution:
-      "Validación transaccional de rangos horarios, restricciones a nivel de base de datos, índices SQL nativos y pruebas de carga reproducibles en Postman.",
+      "Desarrollé el backend en Java con Spring Boot y Spring Security. Los datos se almacenan en una base relacional PostgreSQL alojada en Supabase.",
     result:
-      "Reducción del 60% en el tiempo de respuesta bajo carga concurrente simulada y una única fuente de verdad para la disponibilidad.",
-    tags: ["Spring Boot", "MySQL", "REST API", "Postman", "Hibernate"],
-    stack: ["Java", "Spring Boot", "MySQL", "Hibernate / JPA", "REST API", "Postman"],
-    demo: "#",
-    demoKey: "demo-reservas",
-    repo: "#",
-    repoKey: "repo-reservas",
+      "El equipo del gimnasio puede consultar la información comercial y el seguimiento físico de sus clientes en una misma plataforma.",
+    tags: ["Java", "Spring Boot", "Spring Security", "PostgreSQL"],
+    stack: ["Java", "Spring Boot", "Spring Security", "PostgreSQL", "Supabase"],
+    gallery: [
+      {
+        src: "/img/victus-caf/victus-ingreso.png",
+        alt: "Ingreso a Victus CAF con documento y contraseña.",
+        caption: "Inicio de sesión",
+      },
+      {
+        src: "/img/victus-caf/victus-registro.png",
+        alt: "Formulario para crear una cuenta y elegir el tipo de membresía.",
+        caption: "Registro de clientes",
+      },
+    ],
   },
   {
-    slug: "inventario-trazabilidad",
-    title: "Inventario y Trazabilidad",
-    version: "v1.0.3",
+    slug: "crm-ospina",
+    title: "CRM para Ospina Catering",
     period: "2026",
-    status: "Prototipo funcional",
+    status: "Prototipo de hackatón",
     summary:
-      "Plataforma fullstack para control de inventario con movimientos auditables. API en NestJS sobre PostgreSQL, caché de consultas en Redis y panel de operación en Next.js con TypeScript; despliegue reproducible con Docker.",
+      "Desarrollé un CRM para preparar cotizaciones, administrar el catálogo y consultar el rendimiento de la página comercial durante la hackatón de la Universidad del Valle.",
     context:
-      "El inventario de un negocio pequeño necesita movimientos auditables y consultas rápidas. La plataforma separa la API de inventario del panel de operación y registra cada cambio como un evento trazable.",
-    role: "Fullstack con énfasis backend: API, caché y panel de operación.",
+      "Para cotizar un evento, el equipo comercial necesita consultar qué productos y recursos puede ofrecer. También necesita saber cómo llegan los posibles clientes a la página.",
+    role: "Desarrollo del CRM e integración de una API de inteligencia artificial.",
     challenge:
-      "Mantener el stock consistente entre movimientos concurrentes y consultas de solo lectura, sin bloquear el panel de operación.",
+      "Reunir la preparación de cotizaciones y el análisis de la página comercial en el mismo flujo de trabajo.",
     solution:
-      "API NestJS con transacciones atómicas y bloqueo optimista; PostgreSQL como fuente de verdad; Redis para consultas frecuentes con invalidación por evento; panel Next.js con TypeScript; despliegue con Docker.",
+      "Conecté la gestión de productos y recursos con la generación de cotizaciones. Añadí un panel para administrar la página, revisar métricas de SEO y solicitar análisis y respuestas a través de una API de IA.",
     result:
-      "Historial auditable de movimientos y consultas de inventario por debajo de 120 ms en pruebas locales.",
-    tags: ["NestJS", "PostgreSQL", "Redis", "Next.js", "TypeScript"],
-    stack: ["NestJS", "Node.js", "PostgreSQL", "Redis", "Next.js", "TypeScript", "Docker"],
-    demo: "#",
-    demoKey: "demo-inventario",
-    repo: "#",
-    repoKey: "repo-inventario",
+      "El prototipo permite preparar una cotización a partir del catálogo y consultar las métricas de la página sin salir del CRM.",
+    tags: ["CRM", "API de IA", "SEO"],
+    stack: ["Integración de API de IA", "Analítica web", "SEO"],
+    repo: "https://github.com/ruizexel/ospina-crm-prototipo",
+    gallery: [
+      {
+        src: "/img/crm-ospina/crm-inicio.png",
+        alt: "Panel de clientes, cotizaciones y próximos eventos.",
+        caption: "Prototipo · Resumen comercial",
+      },
+      {
+        src: "/img/crm-ospina/crm-precios.png",
+        alt: "Catálogo de platos con costos, precios y márgenes.",
+        caption: "Prototipo · Precios y reglas",
+      },
+      {
+        src: "/img/crm-ospina/crm-herramientas.png",
+        alt: "Panel de conexiones con servicios externos y el asistente de IA.",
+        caption: "Prototipo · Herramientas",
+      },
+      {
+        src: "/img/crm-ospina/crm-trafico.png",
+        alt: "Gráfico de visitas diarias e indicadores de búsqueda y conversión.",
+        caption: "Prototipo · Tráfico de la web",
+      },
+    ],
   },
   {
-    slug: "reportes-analitica",
-    title: "Motor de Reportes y Analítica",
-    version: "v1.4.2",
+    slug: "kirologo",
+    title: "KiroLogo",
     period: "2026",
-    status: "Prototipo funcional",
+    status: "Código abierto",
     summary:
-      "Servicio de agregación de ventas y generación de reportes programados. Cálculo en Spring Boot sobre PostgreSQL, exportaciones asíncronas a AWS S3 y panel de consulta en React con TypeScript.",
+      "Colaboré en el desarrollo y las pruebas de Fractales, el quinto mundo de un juego que enseña a programar dibujando con instrucciones en español.",
     context:
-      "Los reportes de ventas no deben competir con las transacciones del día a día. El motor calcula agregados en segundo plano, guarda exportaciones y entrega al panel solo la información necesaria.",
-    role: "Fullstack con énfasis backend: agregación, exportación y panel de consulta.",
+      "El juego muestra cómo una tortuga traza una figura. El jugador escribe un programa inspirado en Logo para reproducirla. El equipo compartió el proyecto con la comunidad de AWS.",
+    role: "Desarrollo y pruebas en equipo del mundo 5, Fractales.",
     challenge:
-      "Consolidar grandes volúmenes de ventas sin bloquear la operación transaccional y permitir filtros por rango de fechas.",
+      "Convertir la recursión en algo que se pueda ver y probar. En un árbol, por ejemplo, cada rama vuelve a dibujar una versión más pequeña del mismo patrón.",
     solution:
-      "Consultas agregadas indexadas en PostgreSQL; jobs programados en Spring Boot; exportaciones asíncronas a AWS S3; panel React con TypeScript para consulta y descarga.",
+      "Trabajé en los retos y las pruebas del mundo 5. Los niveles incluyen espirales, el copo de Koch y un árbol binario. Las pruebas comprueban las soluciones de referencia y las variantes que genera el juego.",
     result:
-      "Reportes reproducibles, panel con filtros por rango de fechas y separación entre cálculo, almacenamiento y presentación.",
-    tags: ["Spring Boot", "PostgreSQL", "AWS S3", "React", "TypeScript"],
-    stack: ["Java", "Spring Boot", "PostgreSQL", "AWS S3", "React", "TypeScript", "Docker"],
-    demo: "#",
-    demoKey: "demo-reportes",
-    repo: "#",
-    repoKey: "repo-reportes",
+      "El mundo reúne cinco retos en los que el jugador puede comparar su dibujo con el modelo y ajustar las instrucciones hasta reproducirlo.",
+    tags: ["TypeScript", "Canvas 2D", "Vitest"],
+    stack: ["TypeScript", "Canvas 2D", "Vite", "Vitest"],
+    demo: "https://kirologo.derocox.cloud",
+    repo: "https://github.com/derocox-cloud/KiroLogo",
+    gallery: [
+      {
+        src: "/img/kirologo/captura-demo.png",
+        alt: "Interfaz de KiroLogo con el dibujo de referencia, el editor y el lienzo del jugador.",
+        caption: "Vista del juego KiroLogo. © 2026 derocox.cloud, licencia MIT.",
+      },
+      {
+        src: "/img/kirologo/kirologo-mundos.png",
+        alt: "Selector de mundos de KiroLogo con los niveles iniciales y el mundo de fractales.",
+        caption: "Mundos y niveles · © 2026 derocox.cloud, licencia MIT.",
+      },
+    ],
   },
 ];
 

@@ -1,4 +1,26 @@
-# Auditoría de seguridad — `auditoria-1`
+# Auditoría de seguridad del portafolio
+
+## Preparación para hosting Node.js · 13 de diciembre de 2026
+
+| Comprobación local | Resultado |
+| --- | --- |
+| `npm run package:aws` y `npm run package:node` con Node.js 24.22.3 | 112 pruebas aprobadas por ejecución, ninguna omitida |
+| `npm run test:security` | 65 pruebas aprobadas, incluidas en las 112. Cubren el servidor, plantillas, navegación y SVG |
+| `npm audit` | 0 vulnerabilidades conocidas reportadas para las dependencias instaladas |
+| Ambos ZIP con instalaciones limpias de producción | SHA-256 e integridad correctos. Arranque y cierre con SIGTERM verificados. Se sirvieron la sonda, el inicio, cuatro fichas, CSS, JS y 67 imágenes |
+| Chromium entre 320 y 1440 px | Sin errores de consola en inicio, Planificador y KiroLogo. Se comprobó la secuencia de las cinco capturas del Planificador |
+
+Express acepta GET y HEAD. Las pruebas comprueban las cabeceras de seguridad en respuestas exitosas, errores y redirecciones, la exclusión de archivos internos y el escape de texto en HTML. La galería usa la misma lista de imágenes permitidas que el servidor. Los borradores no se incluyen en el paquete.
+
+La CSP bloquea conexiones desde scripts y envíos nativos de formularios. El contacto prepara un correo en el dispositivo del visitante. Si se añade una API de contacto habrá que revisar esas directivas y las protecciones del servicio.
+
+**Alcance pendiente en producción.** Verificar el certificado, DNS, redirección HTTP, cabeceras tras el proxy y restricciones de acceso a las instancias según la [guía de despliegue](DESPLIEGUE.md). Estas pruebas locales no evalúan la configuración de una cuenta de AWS ni certifican la ausencia de vulnerabilidades.
+
+---
+
+## Informe histórico de noviembre · `auditoria-1`
+
+Los hallazgos siguientes corresponden a la versión anterior del sitio.
 
 - **Fecha:** 2026-11-14
 - **Rama:** `auditoria-1`

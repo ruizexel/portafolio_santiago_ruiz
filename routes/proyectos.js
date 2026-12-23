@@ -1,6 +1,6 @@
 /* ============================================================================
    Rutas de proyectos.
-   - Toda ruta variable pasa primero por validarProyecto (allowlist de 6 slugs).
+   - Toda ruta variable pasa primero por validarProyecto (allowlist de slugs publicados).
    - /proyectos vuelve a la sección del index.
    - /proyectos/:proyecto redirige a la URL canónica /:proyecto.
    - /:proyecto delega la respuesta al controlador si el slug es válido.
